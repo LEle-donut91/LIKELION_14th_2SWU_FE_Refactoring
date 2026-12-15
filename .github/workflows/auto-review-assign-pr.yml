@@ -1,0 +1,14 @@
+name: Review Assign
+
+on:
+  pull_request:
+    types: [opened, ready_for_review] # PR 생성될 때 동작
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hkusu/review-assign-action@v1
+        with:
+          assignees: ${{ github.actor }} # PR 만든 사람 자동 추가
+          reviewers: LEle-donut91 # 리뷰어 추가(github username)

@@ -10,7 +10,8 @@ jobs:
   add-reviews:
     runs-on: ubuntu-latest
     steps:
-      - uses: kentaro-m/auto-assign-action@v2.0.0
+      - name: 해당 PR의 assignee와 reviewer 자동 설정
+        uses: kentaro-m/auto-assign-action@v2.0.0
         with:
           configuration-path: ".github/auto_assign.yml" # 설정 파일 경로 지정
           repo-token: "${{ secrets.GITHUB_TOKEN }}"

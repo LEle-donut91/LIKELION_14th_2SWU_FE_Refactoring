@@ -8,7 +8,7 @@ jobs:
   check-source-branch:
     runs-on: ubuntu-latest
     steps:
-      - name: Check if source branch is develop
+      - name: main 대상 PR의 source 브랜치 검사 (develop만 허용)
         run: |
           # PR 소스 브랜치가 develop인 경우 성공
           if [[ "$GITHUB_HEAD_REF" == "develop" ]]; then

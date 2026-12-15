@@ -42,18 +42,18 @@ pnpm run dev
 
 ## 🔄 협업 워크플로우
 
-### ⭐ 1. 서브 이슈 생성
+### 기본 원칙
 
-1. GitHub `Issues` 탭 → 우측 **필터링** 적용
-    - **내가 담당한 기능을 수정하고 싶다면**
-        - Labels: 🏷️ `domain`
-        - Assignees: 본인 GitHub ID
-    - **공통 파일 / 프로젝트 설정을 수정하고 싶다면**
-        - Labels: 🧩 `share`
-        - Assignees: 본인 GitHub ID
-2. 필터링 후 **원하는 Issue**를 클릭 → `Create sub-issue` 클릭
-3. **Issue 템플릿** 3개 중 선택 (Bug Report / Feature Request / Maintenance Issue)
-4. 내용을 작성한 뒤 **Issue 생성** (Create)
+- **1 Issue = 1 PR** 원칙을 따릅니다. 작업 단위인 이슈 하나에 PR 하나를 연결합니다.
+- Sub Issue는 사용하지 않고, **Parent Issue만 생성**합니다.
+- **Issue 제목과 PR 제목은 동일하게 작성**합니다.
+- 기능 PR은 `기능 브랜치 → develop`으로 작성하고, 배포 PR은 `develop → main`으로 작성합니다.
+
+### ⭐ 1. 이슈 생성
+
+1. GitHub `Issues` 탭 → **New issue** 클릭
+2. 작업에 맞는 **Issue 템플릿** 선택 (Bug Report / Feature Request / Maintenance Issue / Release Issue)
+3. 내용을 작성한 뒤 **Parent Issue 생성** (Create)
 
 ### 🧑‍💻 2. 작업 진행
 
@@ -65,13 +65,21 @@ pnpm run dev
 > 
 > Discord 채널의 PR, PR Merge 알림 확인 필수 (알림 설정 꼭 켜둘 것)
 
-1. 담당자가 **PR 작성**
+1. 담당자가 이슈와 **동일한 제목으로 `기능 브랜치 → develop` PR 작성**
 2. **각자 리뷰 진행**
     - 이상 없는 경우: `Files changed` → `Review changes` → `Approve` → `Submit review`
     - 수정이 필요한 경우: 코드 줄 왼쪽 `+` 클릭 → 코멘트 작성 → `Start a review` → `Review changes` → `Request changes`
     - 수정 반영 후에는 작성자가 push하고, 리뷰어에게 `Re-request review`를 요청
-3. **N명 이상 Approve** 되면, PR 작성자가 직접 `develop`으로 Merge
+3. **N명 이상 Approve** 되면, PR 작성자가 직접 `develop`으로 **Squash and merge**
 4. Merge 이후, 다른 팀원은 `develop` → **본인이 현재 작업 중인 로컬 브랜치**에 머지해 반영한 뒤 이어서 개발 진행
+
+### 🚀 4. 배포
+1. Release Issue 템플릿으로 이슈를 생성합니다.
+2. `develop`에서 배포할 변경 사항과 주요 기능의 동작을 확인합니다.
+3. 배포 이슈와 동일한 제목으로 `develop → main` PR을 작성합니다.
+4. 배포 PR의 `Commits`와 `Files changed`에서 배포 범위를 확인합니다.
+5. 별도 리뷰 승인 없이 **Create a merge commit** 방식으로 병합합니다.
+6. 배포 결과와 실제 서비스 동작을 확인합니다.
 
 ---
 
@@ -89,14 +97,30 @@ pnpm run dev
 ### 개발 흐름
 
 1. 신규 기능 개발 시 `develop` 브랜치를 기준으로 기능 브랜치를 생성해 작업합니다.
-2. 작업이 완료된 기능 브랜치는 `develop`으로 Merge 합니다.
-3. 모든 개발을 마치고 `develop`에서 충분한 테스트를 거친 뒤, `main`으로 Merge하여 제품을 출시합니다.
+2. 작업이 완료된 기능 브랜치는 `develop`으로 **Squash and merge** 합니다.
+3. `develop`에서 충분한 테스트를 거친 뒤, `main`으로 **Create a merge commit** 방식으로 병합하여 배포를 진행합니다.
+
+### 브랜치 보호 및 병합 규칙
+
+| 항목 | `develop` | `main` |
+| --- | --- | --- |
+| Source 브랜치 | 기능 브랜치 | `develop`만 허용 |
+| 필수 리뷰 승인 | N명 이상 | 필수 승인 없음 |
+| 허용 병합 방식 | Squash and merge | Create a merge commit |
+| 브랜치 삭제 | 금지 | 금지 |
+| Force push | 금지 | 금지 |
+
+- 브랜치 삭제, Force push, 필수 리뷰 승인 수, 병합 방식은 **GitHub Rulesets**로 관리합니다.
+- `main` 대상 PR은 `develop → main`만 가능합니다.
+    - **GitHub Actions**로 Source 브랜치가 `develop`인지 검사합니다.
+    - `main`의 **GitHub Ruleset**에 `check-source-branch`를 필수 검사로 등록하여, 검사 실패 시 병합이 차단됩니다.
+- 기능 브랜치에서 `main`으로 직접 병합하지 않습니다. 긴급 수정도 `develop`을 거쳐 반영합니다.
 
 ---
 
 ## 🔖 브랜치 네이밍 컨벤션
 
-> **`<타입>/#<Sub Issue 번호>-<간단한 설명>`**
+> **`<타입>/#<Issue 번호>-<간단한 설명>`**
 
 ### 📌 타입 종류 (prefix)
 
@@ -104,7 +128,6 @@ pnpm run dev
 | --- | --- |
 | `feat` | 새로운 기능 개발 |
 | `fix` | 버그 수정 |
-| `hotfix` | 급한 버그 수정 (보통 `main`에서 따와서 바로 `main`에 PR) |
 | `design` | CSS 등 사용자 UI 디자인 변경 |
 | `style` | 코드 스타일 수정 - 코드 포맷 변경, 세미콜론 누락 (기능 변경 없음) |
 | `refactor` | 리팩토링 (기능 변경 없이 구조 개선) |
@@ -133,7 +156,6 @@ pnpm run dev
 | --- | --- |
 | `feat` | 새로운 기능을 추가할 경우 |
 | `fix` | 버그/에러를 고친 경우 |
-| `hotfix` | 급하게 치명적인 버그를 고쳐야 하는 경우 |
 | `design` | CSS 등 사용자 UI 디자인 변경 |
 | `style` | 코드 스타일 수정 - 코드 포맷 변경, 세미콜론 누락 (기능 변경 없음) |
 | `refactor` | 프로덕션 코드(비즈니스 로직)의 리팩토링 (변수 이름 변경 포함) |

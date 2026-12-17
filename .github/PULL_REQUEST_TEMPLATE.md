@@ -12,9 +12,10 @@ Close #이슈번호
 ## #️⃣ 변경 사항 체크리스트
 <!-- PR Merge 전에 아래 항목을 모두 확인해주세요. -->
 - [ ] 코드 컨벤션, 커밋 컨벤션에 따라 코드를 작성
-- [ ] `pnpm lint`, `pnpm lint:fix` 명령어를 입력해 소스코드 검사를 진행
+- [ ] `pnpm lint`로 ESLint 검사를 통과 (자동 수정이 필요하면 `pnpm lint:fix` 실행 후 재확인)
+- [ ] `pnpm format:check`로 포맷 검사를 통과 (수정이 필요하면 `pnpm format` 실행 후 재확인)
 - [ ] `pnpm build` 명령어로 빌드가 정상적으로 되는지 확인
-- [ ] `pnpm preview` (또는 `pnpm dev`) 명령어로 실제 실행 화면과 동작을 확인
+- [ ] `pnpm dev` (또는 `pnpm preview`) 명령어로 실제 실행 화면과 동작을 확인
 - [ ] `.env` 등 민감한 환경변수나 불필요한 파일(`dist`, 로그, 임시 파일 등)이 Git에 포함되지 않았음을 확인
 
 ## #️⃣ 스크린샷 (선택)

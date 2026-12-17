@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "KimJungChulGothic";
+  src: url("/fonts/KimjungchulGothic-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimJungChulGothic";
+  src: url("/fonts/KimjungchulGothic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimJungChulGothic";
+  src: url("/fonts/KimjungchulGothic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimJungChulMyungjo";
+  src: url("/fonts/KimjungchulMyungjo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KimJungChulMyungjo";
+  src: url("/fonts/KimjungchulMyungjo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-gothic: "KimJungChulGothic", sans-serif;
+  --font-myungjo: "KimJungChulMyungjo", serif;
+
+  /* base */
+  --color-base-000: #ffffff;
+  --color-base-999: #000000;
+
+  /* gray */
+  --color-gray-050: #f8f8f8;
+  --color-gray-100: #e8e7e5;
+  --color-gray-200: #d3d2d0;
+  --color-gray-300: #b4b2ad;
+  --color-gray-400: #989792;
+  --color-gray-500: #868580;
+  --color-gray-600: #63625f;
+  --color-gray-700: #4b4b49;
+  --color-gray-800: #383836;
+  --color-gray-900: #242422;
+
+  /* olive */
+  --color-olive-100: #eef2e9;
+  --color-olive-200: #cddcb8;
+  --color-olive-300: #abc288;
+  --color-olive-400: #95ac63;
+  --color-olive-500: #7e9a46;
+  --color-olive-600: #5a782a;
+  --color-olive-700: #405a25;
+  --color-olive-800: #2f4218;
+  --color-olive-900: #202d0d;
+
+  /* beige */
+  --color-beige-100: #efe6db;
+  --color-beige-200: #d2bea2;
+  --color-beige-300: #b49770;
+  --color-beige-500: #95754e;
+  --color-beige-600: #795c36;
+  --color-beige-800: #4f3d27;
+
+  /* red */
+  --color-red-500: #d2665b;
+  --color-red-700: #b3372c;
+  --color-red-900: #6b0f06;
+
+  --color-opacity-100: rgb(36 36 34 / 10%);
+  --color-opacity-200: rgb(36 36 34 / 20%);
+  --color-opacity-400: rgb(36 36 34 / 40%);
+
+  /* 기타 컬러 */
+  --color-box-shadow: rgba(192, 192, 192, 0.16); /* 그림자 컬러 */
+  --color-user-profile: #d9d9d9; /* 사용자 프로필 배경 컬러 */
+
+  --text-display-medium: 24px;
+  --text-display-medium--line-height: 34px;
+  --text-display-medium--font-weight: 700;
+  --text-display-medium--letter-spacing: -0.2px;
+
+  --text-display-small: 17px;
+  --text-display-small--line-height: 26px;
+  --text-display-small--font-weight: 400;
+  --text-display-small--letter-spacing: -0.4px;
+
+  --text-title-medium: 22px;
+  --text-title-medium--line-height: 32px;
+  --text-title-medium--font-weight: 700;
+  --text-title-medium--letter-spacing: -0.2px;
+
+  --text-body-strong: 17px;
+  --text-body-strong--line-height: 26px;
+  --text-body-strong--font-weight: 700;
+  --text-body-strong--letter-spacing: -0.2px;
+
+  --text-body-medium: 17px;
+  --text-body-medium--line-height: 26px;
+  --text-body-medium--font-weight: 400;
+  --text-body-medium--letter-spacing: -0.4px;
+
+  --text-body-small: 15px;
+  --text-body-small--line-height: 22px;
+  --text-body-small--font-weight: 400;
+  --text-body-small--letter-spacing: -0.5px;
+
+  --text-caption-medium: 12px;
+  --text-caption-medium--line-height: 16px;
+  --text-caption-medium--font-weight: 300;
+  --text-caption-medium--letter-spacing: -0.5px;
+}
+
+@utility text-display-medium {
+  font-family: var(--font-myungjo);
+}
+
+@utility text-display-small {
+  font-family: var(--font-myungjo);
+}
+
+@utility text-title-medium {
+  font-family: var(--font-gothic);
+}
+
+@utility text-body-strong {
+  font-family: var(--font-gothic);
+}
+
+@utility text-body-medium {
+  font-family: var(--font-gothic);
+}
+
+@utility text-body-small {
+  font-family: var(--font-gothic);
+}
+
+@utility text-caption-medium {
+  font-family: var(--font-gothic);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-gothic);
+    color: var(--color-gray-900);
+  }
+}

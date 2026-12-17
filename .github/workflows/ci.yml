@@ -1,0 +1,35 @@
+name: React CI
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+jobs:
+  frontend-checks:
+    name: 프론트엔드 코드 품질 검사
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gyeot_fe
+    steps:
+      - name: 저장소 코드 가져오기
+        uses: actions/checkout@v4
+      - name: pnpm 설치
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Node.js 설정 및 pnpm 캐시 복원
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: gyeot_fe/pnpm-lock.yaml
+      - name: 의존성 설치
+        run: pnpm install --frozen-lockfile
+      - name: ESLint 검사
+        run: pnpm lint
+      - name: 코드 포맷 검사
+        run: pnpm format:check
+      - name: 테스트 실행 (스크립트가 있는 경우)
+        run: pnpm run --if-present test
+      - name: 타입 검사 및 프로덕션 빌드
+        run: pnpm build

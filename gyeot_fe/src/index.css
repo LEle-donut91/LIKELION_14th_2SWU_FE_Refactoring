@@ -1,0 +1,11 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+
+@import "tailwindcss";
+
+@theme {
+  --font-pretendard: "Pretendard Variable", sans-serif;
+}
+
+* {
+  font-family: var(--font-pretendard) !important;
+}

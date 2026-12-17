@@ -61,9 +61,6 @@ export default defineConfig([
       },
     },
     rules: {
-      "no-unused-vars": "warn",
-      "import/no-dynamic-require": "warn",
-      "import/no-nodejs-modules": "warn",
       "import/no-restricted-paths": [
         "error",
         {

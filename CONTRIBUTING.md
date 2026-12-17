@@ -224,11 +224,6 @@ pnpm dev
 - `import/order` 위반은 **오류(error)** 로 처리합니다.
   - 순서: Node.js 내장 모듈(`builtin`) → 외부 패키지(`external`) → 내부 모듈(`internal`) → 상위 경로(`parent`) → 같은 디렉터리(`sibling`) → 타입(`type`)
   - 그룹 사이에는 빈 줄을 넣고, 그룹 안에서는 대소문자를 구분하지 않고 경로를 알파벳 오름차순으로 정렬합니다.
-- 아래 규칙은 **경고(warn)** 로 처리합니다.
-  - `no-unused-vars`: 사용하지 않는 변수
-  - `import/no-dynamic-require`: 동적 경로를 사용하는 `require`
-  - `import/no-nodejs-modules`: Node.js 내장 모듈 import
-- TypeScript 권장 설정의 `@typescript-eslint/no-unused-vars`도 별도로 적용되므로, 사용하지 않는 변수는 **오류**로도 보고될 수 있습니다.
 - `eslint-config-prettier`로 Prettier와 충돌하는 ESLint 포맷 규칙을 비활성화합니다. 포맷은 Prettier로 검사·수정합니다.
 
 ### ✨ Prettier 규칙

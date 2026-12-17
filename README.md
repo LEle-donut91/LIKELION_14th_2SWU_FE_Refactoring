@@ -137,7 +137,7 @@ src/
 
 | 구분 | 기술 | 용도 |
 | --- | --- | --- |
-| 라우팅 | TanStack Router | 파일 기반 라우팅 (Virtual File Routes로 feature별 `routes/` 구성) |
+| 라우팅 | TanStack Router | 파일명 기반 라우팅 (도메인별 `routes/` 구성, 동적 경로는 `$id`·`$token` 사용) |
 | 서버 상태 | TanStack Query | API 조회·캐싱·뮤테이션 |
 | 클라이언트 상태 | Zustand | 폼 입력, 토스트 등 UI 상태 |
 | HTTP 클라이언트 | axios | API 호출, 토큰 재발급 인터셉터 |

@@ -7,6 +7,24 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 import importPlugin from "eslint-plugin-import";
 
+const domains = ["home", "request", "relation", "card", "situation"];
+const domainPath = (domain) => `./src/**/${domain}/**/*`;
+
+const restrictedZones = [
+  // shared → 모든 도메인 금지
+  {
+    target: "./src/**/shared/**/*",
+    from: domains.map(domainPath),
+    message: "shared에서는 도메인 폴더를 import할 수 없습니다.",
+  },
+  // 각 도메인 → 다른 도메인 금지
+  ...domains.map((domain) => ({
+    target: domainPath(domain),
+    from: domains.filter((other) => other !== domain).map(domainPath),
+    message: "서로 다른 도메인 간에는 import할 수 없습니다.",
+  })),
+];
+
 export default defineConfig([
   globalIgnores(["dist"]),
   {
@@ -46,6 +64,12 @@ export default defineConfig([
       "no-unused-vars": "warn",
       "import/no-dynamic-require": "warn",
       "import/no-nodejs-modules": "warn",
+      "import/no-restricted-paths": [
+        "error",
+        {
+          zones: restrictedZones,
+        },
+      ],
       "import/order": [
         "error",
         {

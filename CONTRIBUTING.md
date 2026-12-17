@@ -219,6 +219,8 @@ pnpm dev
 
 - `**/*.{ts,tsx}`에 JavaScript·TypeScript 권장 규칙, React Hooks 권장 규칙, React Refresh의 Vite 규칙을 적용합니다. `dist/`는 검사에서 제외합니다.
 - import는 `eslint-plugin-import`의 권장·TypeScript 규칙으로 검사합니다. TypeScript 경로 해석은 `tsconfig.json`을 기준으로 하며, `@/**`는 내부 모듈로 분류합니다.
+- `import/no-restricted-paths`로 `shared/` → 도메인 및 서로 다른 도메인 간 import를 **오류(error)** 로 처리합니다. 상대 경로와 별칭 모두 해석된 실제 파일 경로를 기준으로 검사합니다.
+  - 검사 대상 도메인: `home`, `request`, `relation`, `card`, `situation`. 도메인을 추가하면 `eslint.config.js`의 `domains` 목록에도 추가합니다.
 - `import/order` 위반은 **오류(error)** 로 처리합니다.
   - 순서: Node.js 내장 모듈(`builtin`) → 외부 패키지(`external`) → 내부 모듈(`internal`) → 상위 경로(`parent`) → 같은 디렉터리(`sibling`) → 타입(`type`)
   - 그룹 사이에는 빈 줄을 넣고, 그룹 안에서는 대소문자를 구분하지 않고 경로를 알파벳 오름차순으로 정렬합니다.

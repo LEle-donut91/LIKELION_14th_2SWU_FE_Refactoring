@@ -12,7 +12,6 @@ FE 팀 내 협업 방식과 컨벤션을 정리한 문서입니다.
 6. [코드 컨벤션](#-코드-컨벤션)
 7. [Git 충돌 해결 가이드](#-git-충돌-해결-가이드)
 
----
 
 ## 🚀 프로젝트 실행 방법
 
@@ -24,21 +23,23 @@ cd gyeot_fe
 pnpm install
 
 # 개발 서버 실행
-pnpm run dev
+pnpm dev
 ```
 
 ### 📜 주요 스크립트
 
+> 모든 명령어는 `gyeot_fe` 디렉터리에서 실행합니다.
+
 | 명령어 | 설명 |
 | --- | --- |
-| `pnpm run lint` | ESLint 규칙 검사 실행 |
-| `pnpm run format` | 코드 포맷팅 실행 |
-| `pnpm build` | 빌드 |
-| `pnpm test` | 테스트 |
+| `pnpm dev` | 개발 서버 실행 |
+| `pnpm lint` | ESLint 규칙 검사 |
+| `pnpm lint:fix` | ESLint에서 자동 수정 가능한 문제 수정 |
+| `pnpm format` | Prettier로 코드 포맷 자동 수정 |
+| `pnpm format:check` | 파일 수정 없이 Prettier 포맷 검사 |
+| `pnpm build` | TypeScript 검사 및 프로덕션 빌드 |
+| `pnpm preview` | 빌드 결과를 로컬에서 미리 보기 (`pnpm build` 후 실행) |
 
-> ✅ **PR 올리기 전**에 `pnpm run lint`, `pnpm run format`, `pnpm build`가 모두 통과해야 합니다.
-
----
 
 ## 🔄 협업 워크플로우
 
@@ -81,8 +82,6 @@ pnpm run dev
 5. 별도 리뷰 승인 없이 **Create a merge commit** 방식으로 병합합니다.
 6. 배포 결과와 실제 서비스 동작을 확인합니다.
 
----
-
 ## 🌿 Git 브랜치 전략
 
 > **Git Flow 방식을 따르되, `release` 브랜치는 사용하지 않습니다.**
@@ -116,8 +115,6 @@ pnpm run dev
     - `main`의 **GitHub Ruleset**에 `check-source-branch`를 필수 검사로 등록하여, 검사 실패 시 병합이 차단됩니다.
 - 기능 브랜치에서 `main`으로 직접 병합하지 않습니다. 긴급 수정도 `develop`을 거쳐 반영합니다.
 
----
-
 ## 🔖 브랜치 네이밍 컨벤션
 
 > **`<타입>/#<Issue 번호>-<간단한 설명>`**
@@ -139,8 +136,6 @@ pnpm run dev
 - `feat/#12-splash-ui`
 - `fix/#15-login-api`
 - `refactor/#18-onboarding-ui`
-
----
 
 ## 💬 커밋 컨벤션
 
@@ -167,77 +162,38 @@ pnpm run dev
 | `remove` | 파일을 삭제하는 작업만 수행한 경우 |
 | `chore` | 그 외 기타 작업 (초기 세팅, 설정 파일 수정 등 잡일) |
 
----
-
 ## 🧑‍🎨 코드 컨벤션
 
-### 📁 폴더 구조
+### 📂 디렉터리 및 import 규칙
+- 아이콘·이미지·폰트는 `public/`에만 추가합니다.
+- 도메인 폴더와 `shared/` 아래에는 **별도의 하위 폴더를 만들지 않습니다.**
+- `shared/`에서 도메인 폴더를 import하거나, 서로 다른 도메인 간에 import하는 것은 금지합니다.
+- 여러 도메인에서 필요한 코드는 `shared/`로 올립니다.
 
-```text
-public/
-├─ icons/               # svg 아이콘 (kebab-case)
-├─ images/              # png 등 이미지
-└─ fonts/               # woff2 폰트
-src/
-├─ main.tsx
-├─ index.css            # Tailwind + 전역 토큰(@theme)
-├─ routeTree.gen.ts     # 자동 생성 (직접 수정 금지)
-├─ app/                 # root.tsx, router.tsx, routes.ts (앱 전체 설정)
-├─ features/
-│  ├─ request/
-│  │  ├─ routes/        # 라우트 정의
-│  │  ├─ pages/         # 페이지 컴포넌트
-│  │  ├─ components/    # feature 전용 컴포넌트
-│  │  ├─ api/           # axios 호출 함수
-│  │  ├─ queries/       # useQuery 훅
-│  │  ├─ mutations/     # useMutation 훅
-│  │  ├─ hooks/         # 그 외 커스텀 훅
-│  │  ├─ stores/        # Zustand 스토어
-│  │  ├─ types/         # 타입 정의 + Zod 스키마
-│  │  ├─ services/      # 데이터 변환 로직
-│  │  ├─ constants/     # 상수
-│  │  └─ utils/         # 순수 함수
-│  └─ home, card, relation, situation ...   # 구조 동일 (필요한 폴더만 생성)
-├─ shared/
-│  ├─ api/              # axios 인스턴스, 공통 응답 타입
-│  ├─ components/       # 공통 컴포넌트
-│  ├─ stores/           # 공통 스토어
-│  ├─ constants/        # 공통 상수
-│  └─ utils/            # 공통 유틸
-└─ test/                # 테스트 설정
-```
-
-> - `shared`는 `features`를 import하지 않습니다.
-> - `features`끼리 서로 import하지 않습니다. 공통으로 필요하면 `shared`로 올립니다.
-> - `pages/`, `components/` 안에는 **폴더를 만들지 않습니다.** (`shared/components/`도 동일)
-> - 아이콘·이미지·폰트는 `public/`에만 추가합니다.
-
-### 📌 파일명 규칙
+### 📌 파일 네이밍 규칙
 > **모든 파일명은 `kebab-case`** 로 작성합니다.
+>
+> 단, `index.tsx`, `__root.tsx`, `detail.$id.tsx` 같은 TanStack Router 규칙 파일명과 `routeTree.gen.ts`는 예외입니다.
 
 | 폴더 | 네이밍 규칙 | 예시 |
 | --- | --- | --- |
-| `routes/` | TanStack Router 규칙 (`$param`, `.`으로 경로 구분) | `detail.$id.tsx`, `index.tsx` |
-| `pages/` | 페이지명 | `request-detail.tsx` |
-| `components/` | 역할 | `option-check.tsx`, `form.tsx` |
-| `/icons, /images` | 간단한 설명 | `home-nav.svg` |
-| `api/` | 기능/역할 + api | `login-api.ts` |
-| `queries/` | 대상 + query | `detail-query.ts` |
-| `mutations/` | 동작 + mutation | `send-mutation.ts` |
+| `routes/` | TanStack Router 규칙 (`$param`, `.`으로 경로 구분) | `detail.$id.tsx` |
+| `pages/` | 페이지명 + `-page` | `request-detail-page.tsx` |
+| `components/` | 역할 | `option-check.tsx` |
+| `network/api/` | 리소스 + `-api` | `detail-api.ts` |
+| `network/queries/` | 리소스 + `-query` | `detail-query.ts` |
+| `network/mutations/` | 동작 + `-mutation` | `send-mutation.ts` |
+| `network/services/` | 기능/역할 + `-service` | `create-service.ts` |
+| `network/types/` | 리소스 + `-type` | `detail-type.ts` |
 | `hooks/` | use + 기능/역할 | `use-timer.ts` |
-| `stores/` | 기능 + store | `form-store.ts` |
-| `types/` | 기능 + type | `form-type.ts` |
-| `services/` | 기능/역할 + service | `requester-service.ts` |
-| `constants/` | 기능 + constant | `request-constant.ts` |
+| `stores/` | 기능 + `-store` | `form-store.ts` |
+| `constants/` | 기능 + `-constant` | `request-constant.ts` |
 | `utils/` | 기능/역할 | `date-format.ts` |
-| 테스트 | 대상 파일명 + `.test` (대상 파일 옆에 위치) | `date-format.test.ts` |
+| `types/` | 기능 + `-type` | `form-type.ts` |
+| `public/icons`, `public/images` | 간단한 설명 | `home-nav.svg` |
+| 테스트 | 대상 파일명 + `.test` (대상 파일 옆) | `date-format.test.ts` |
 
-### 🛣️ routes 규칙
-
-- `routes/` 안에는 **라우트 정의 파일만** 둡니다.
-- 라우트 파일에는 `createFileRoute`, `validateSearch`, 파라미터 파싱만 작성하고, **화면 코드는 `pages/`에 작성**합니다.
-
-### 🧾 그 외 명명 규칙
+### 🧾 코드 레벨 네이밍 규칙
 
 > 페이지명을 억지로 포함할 필요는 없습니다.
 
@@ -250,24 +206,51 @@ src/
 | **상수명** | 역할/의미 명시 | `UPPER_SNAKE_CASE` | `MAX_FILE_SIZE` |
 | **Hook명** | `use` + 관리하는 기능 | `camelCase` | `useRecord()` → 기록 상태/로직 관리<br>`useAuth()` → 로그인·인증 상태/로직 관리 |
 | **Event Handler** | `handle` + 대상 + 동작 | `camelCase` | `handleRecordSave()` → 경비 기록 저장 |
-| **타입/인터페이스** | 의미 명시, `I` 접두사 금지 | `PascalCase` | `RequestForm` |
+| **타입/인터페이스** | 의미 명시 | `PascalCase` | `RequestForm` |
 | **Props 타입** | 컴포넌트명 + Props | `PascalCase` | `ButtonProps` |
-| **상수 객체** | `as const` 사용 (enum 금지) | `UPPER_SNAKE_CASE` | `ERROR_CODES` |
-
----
 
 ### 🎨 Tailwind 규칙
 > 스타일은 Tailwind만 사용하며 별도 CSS 파일(`.module.css`)을 만들지 않습니다. 전역 토큰은 `index.css`의 `@theme`에서 관리합니다.
-- 조건부 클래스는 `cn()`을, 변형(variant)이 있는 컴포넌트는 `cva`를 사용합니다.
 - 색상·폰트는 테마 토큰만 사용합니다. 임의 값(`text-[#1a2b3c]`)은 지양합니다.
 
-### 🔷 TypeScript 규칙
+### 🔍 ESLint 규칙
 
-- `any` 사용 금지 (불가피하면 `unknown` + 타입 좁히기)
-- 타입만 가져올 때는 `import type`
-- API 응답, 폼 값은 반드시 타입(또는 Zod 스키마)을 정의합니다.
+> 설정 파일: [`gyeot_fe/eslint.config.js`](gyeot_fe/eslint.config.js)
 
----
+- `**/*.{ts,tsx}`에 JavaScript·TypeScript 권장 규칙, React Hooks 권장 규칙, React Refresh의 Vite 규칙을 적용합니다. `dist/`는 검사에서 제외합니다.
+- import는 `eslint-plugin-import`의 권장·TypeScript 규칙으로 검사합니다. TypeScript 경로 해석은 `tsconfig.json`을 기준으로 하며, `@/**`는 내부 모듈로 분류합니다.
+- `import/order` 위반은 **오류(error)** 로 처리합니다.
+  - 순서: Node.js 내장 모듈(`builtin`) → 외부 패키지(`external`) → 내부 모듈(`internal`) → 상위 경로(`parent`) → 같은 디렉터리(`sibling`) → 타입(`type`)
+  - 그룹 사이에는 빈 줄을 넣고, 그룹 안에서는 대소문자를 구분하지 않고 경로를 알파벳 오름차순으로 정렬합니다.
+- 아래 규칙은 **경고(warn)** 로 처리합니다.
+  - `no-unused-vars`: 사용하지 않는 변수
+  - `import/no-dynamic-require`: 동적 경로를 사용하는 `require`
+  - `import/no-nodejs-modules`: Node.js 내장 모듈 import
+- TypeScript 권장 설정의 `@typescript-eslint/no-unused-vars`도 별도로 적용되므로, 사용하지 않는 변수는 **오류**로도 보고될 수 있습니다.
+- `eslint-config-prettier`로 Prettier와 충돌하는 ESLint 포맷 규칙을 비활성화합니다. 포맷은 Prettier로 검사·수정합니다.
+
+### ✨ Prettier 규칙
+
+> 설정 파일: [`gyeot_fe/.prettierrc`](gyeot_fe/.prettierrc)
+
+| 항목 | 적용 규칙 |
+| --- | --- |
+| 들여쓰기 | 탭 대신 공백 2칸 (`useTabs: false`, `tabWidth: 2`) |
+| 줄 길이 | 80자를 기준으로 줄바꿈 (`printWidth: 80`) |
+| 줄바꿈 문자 | LF (`endOfLine: "lf"`) |
+| 세미콜론 | 사용 (`semi: true`) |
+| 따옴표 | JavaScript·TypeScript 문자열과 JSX 속성에 큰따옴표 사용 (`singleQuote: false`, `jsxSingleQuote: false`) |
+| 객체 속성 따옴표 | 필요한 경우에만 사용 (`quoteProps: "as-needed"`) |
+| 후행 쉼표 | 허용되는 모든 위치에 추가 (`trailingComma: "all"`) |
+| 화살표 함수 매개변수 | 항상 괄호 사용 (`arrowParens: "always"`) |
+| 객체 중괄호 공백 | 공백 추가: `{ foo: bar }` (`bracketSpacing: true`) |
+| JSX·HTML 속성 | 속성마다 줄바꿈을 강제하지 않음 (`singleAttributePerLine: false`) |
+| 여러 줄 태그의 닫는 `>` | 다음 줄에 배치 (`bracketSameLine: false`) |
+| HTML 공백 | CSS의 `display` 기본값에 따라 처리 (`htmlWhitespaceSensitivity: "css"`) |
+| Markdown 본문 줄바꿈 | 기존 줄바꿈 유지 (`proseWrap: "preserve"`) |
+| 내장 언어 포맷 | 자동 적용 (`embeddedLanguageFormatting: "auto"`) |
+| 삼항 연산자 | 실험적 포맷 사용 안 함 (`experimentalTernaries: false`) |
+| Tailwind 클래스 | `prettier-plugin-tailwindcss`로 클래스 순서 자동 정렬 |
 
 ## 🔧 Git 충돌 해결 가이드
 

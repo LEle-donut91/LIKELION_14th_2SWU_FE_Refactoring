@@ -150,7 +150,7 @@ src/
 | --- | --- | --- |
 | 스타일링 | Tailwind CSS v4 | 유틸리티 클래스, 전역 토큰(`@theme`) |
 | 클래스 유틸 | clsx, tailwind-merge | 조건부 클래스(`cn`) |
-| 접근성 UI | Radix UI (Dialog) | 모달 |
+| 모달 | react-modal | 모달 |
 | 바텀시트 | react-modal-sheet | 바텀시트 |
 
 ### 품질 · 테스트

@@ -187,7 +187,7 @@ pnpm dev
 | `network/types/` | 리소스 + `-type` | `detail-type.ts` |
 | `hooks/` | use + 기능/역할 | `use-timer.ts` |
 | `stores/` | 기능 + `-store` | `form-store.ts` |
-| `constants/` | 기능 + `-constant` | `request-constant.ts` |
+| `constants/` | 기능 | `date-time.ts` |
 | `utils/` | 기능/역할 | `date-format.ts` |
 | `types/` | 기능 + `-type` | `form-type.ts` |
 | `public/icons`, `public/images` | 간단한 설명 | `home-nav.svg` |

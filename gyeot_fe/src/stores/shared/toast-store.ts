@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { TOAST_DURATION } from "@/constants/shared/toast-constant";
+import { TOAST_DURATION } from "@/constants/shared/toast";
 
 /**
  * @typedef {Object} ToastMessage 토스트 메시지 타입 정의

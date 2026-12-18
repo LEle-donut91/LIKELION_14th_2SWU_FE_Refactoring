@@ -1,6 +1,6 @@
 import { create as createAxiosInstance } from "axios";
 
-import { AUTH_API_URLS } from "@/constants/shared/api-url-constant";
+import { AUTH_API_URLS } from "@/constants/shared/api-url";
 
 import {
   clearAccessToken,

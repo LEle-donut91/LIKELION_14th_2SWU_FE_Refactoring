@@ -1,10 +1,6 @@
 import { cn } from "@/utils/shared/cn";
 
-interface LargeFooterProps {
-  title: string;
-  type?: "primary" | "secondary";
-  onClick?: () => void;
-}
+import type { LargeFooterProps } from "@/interfaces/shared/large-footer-interface";
 
 function LargeFooter({ title, type = "primary", onClick }: LargeFooterProps) {
   return (

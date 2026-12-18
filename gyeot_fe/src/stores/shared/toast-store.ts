@@ -2,29 +2,7 @@ import { create } from "zustand";
 
 import { TOAST_DURATION } from "@/constants/shared/toast";
 
-/**
- * @typedef {Object} ToastMessage 토스트 메시지 타입 정의
- * @property {number} id - 토스트 메시지의 고유 ID
- * @property {string} message - 토스트 메시지 내용
- */
-interface ToastMessage {
-  id: number;
-  message: string;
-}
-
-/**
- * @typedef {Object} ToastStore 토스트 스토어 타입 정의
- * @property {ToastMessage | null} toast - 현재 표시되는 토스트 메시지
- * @property {number} nextId - 다음 토스트 메시지의 고유 ID
- * @property {(message: string) => void} showToast - 토스트 메시지를 표시하는 함수
- * @property {(id: number) => void} hideToast - 토스트 메시지를 닫는 함수
- */
-interface ToastStore {
-  toast: ToastMessage | null;
-  nextId: number;
-  showToast: (message: string) => void;
-  hideToast: (id: number) => void;
-}
+import type { ToastStore } from "@/interfaces/shared/toast-store-interface";
 
 /**
  * @function useToastStore

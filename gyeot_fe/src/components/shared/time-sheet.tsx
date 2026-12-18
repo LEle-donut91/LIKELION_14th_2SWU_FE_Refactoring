@@ -1,15 +1,7 @@
 import { useState } from "react";
 import { Sheet } from "react-modal-sheet";
 
-import type { Dispatch, ReactNode, SetStateAction } from "react";
-
-interface TimeSheetProps<T> {
-  isOpen: boolean;
-  onClose: () => void;
-  value: T;
-  onConfirm?: (value: T) => void;
-  children: (value: T, setValue: Dispatch<SetStateAction<T>>) => ReactNode;
-}
+import type { TimeSheetProps } from "@/interfaces/shared/time-sheet-interface";
 
 /**
  * 날짜/시간/응답기한 입력용 바텀시트

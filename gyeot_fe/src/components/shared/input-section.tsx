@@ -1,18 +1,6 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { ChangeEventHandler, FocusEventHandler } from "react";
-
-interface InputSectionProps {
-  title: string;
-  isRequired?: boolean;
-  size?: "large" | "small";
-  value?: string;
-  onChange?: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
-  onFocus?: FocusEventHandler<HTMLInputElement | HTMLTextAreaElement>;
-  readOnly?: boolean;
-  placeholder?: string;
-  maxLength?: number;
-}
+import type { InputSectionProps } from "@/interfaces/shared/input-section-interface";
 
 function InputSection({
   title,

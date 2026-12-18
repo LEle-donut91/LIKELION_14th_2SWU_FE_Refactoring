@@ -1,16 +1,9 @@
 import { cn } from "@/utils/shared/cn";
 
+import type { SelectSectionProps } from "@/interfaces/shared/select-section-interface";
+
 // isSelected: 선택 상태를 직접 지정할 때 사용 (미전달 시 기존처럼 text로 판단)
 //   예) H-04 사람 별 보기는 기본 문구가 "전체"라 text만으로는 선택 여부를 알 수 없음
-interface SelectSectionProps {
-  title: string;
-  isRequired?: boolean;
-  text?: string;
-  width?: "large" | "small";
-  onClick?: () => void;
-  isSelected?: boolean;
-}
-
 function SelectSection({
   title,
   isRequired,

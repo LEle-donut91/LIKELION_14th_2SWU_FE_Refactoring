@@ -1,14 +1,6 @@
 import Modal from "react-modal";
 
-interface DefaultModalProps {
-  modalOpen: boolean;
-  setModalOpen: (open: boolean) => void;
-  title: string;
-  description?: string;
-  cancelTxt: string;
-  confirmTxt: string;
-  onConfirmClick: () => void;
-}
+import type { DefaultModalProps } from "@/interfaces/shared/default-modal-interface";
 
 function DefaultModal({
   modalOpen,

@@ -1,19 +1,7 @@
 import { useState } from "react";
 import { Sheet } from "react-modal-sheet";
 
-import type { Dispatch, ReactNode, SetStateAction } from "react";
-
-interface DefaultSheetProps<T> {
-  isOpen: boolean;
-  onClose: () => void;
-  title: string;
-  description?: string;
-  value: T;
-  onConfirm?: (value: T) => void;
-  children: (value: T, setValue: Dispatch<SetStateAction<T>>) => ReactNode;
-  confirmText?: string;
-  getIsConfirmDisabled?: (value: T) => boolean;
-}
+import type { DefaultSheetProps } from "@/interfaces/shared/default-sheet-interface";
 
 /**
  * 라디오 + 체크박스 선택용 바텀시트

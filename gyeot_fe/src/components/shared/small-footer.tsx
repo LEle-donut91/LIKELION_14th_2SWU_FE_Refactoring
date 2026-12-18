@@ -1,13 +1,6 @@
 import { cn } from "@/utils/shared/cn";
 
-interface SmallFooterProps {
-  leftType?: "primary" | "secondary" | "tertiary";
-  rightType?: "primary" | "secondary" | "tertiary";
-  leftTitle: string;
-  rightTitle: string;
-  leftOnClick?: () => void;
-  rightOnClick?: () => void;
-}
+import type { SmallFooterProps } from "@/interfaces/shared/small-footer-interface";
 
 function SmallFooter({
   leftType = "secondary",

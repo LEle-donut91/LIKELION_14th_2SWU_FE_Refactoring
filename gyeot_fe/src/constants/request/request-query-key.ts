@@ -1,4 +1,4 @@
-import type { RequestId } from "@/types/request/request-type";
+import type { RequestId } from "@/types/request/id-type";
 /**
  * @constant REQUEST_QUERY_KEYS
  * @description 요청 데이터 조회 캐시 키 생성 함수. query 훅 자체는 포함하지 않는다.

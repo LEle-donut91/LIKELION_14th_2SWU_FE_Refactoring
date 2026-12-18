@@ -8,19 +8,12 @@ import {
   setAccessToken,
 } from "./access-token";
 
-import type { AxiosError, InternalAxiosRequestConfig } from "axios";
-
-interface RetryRequestConfig extends InternalAxiosRequestConfig {
-  _retry?: boolean;
-}
-
-interface CsrfResponse {
-  data: { token: string };
-}
-
-interface RefreshResponse {
-  data: { accessToken: string };
-}
+import type {
+  CsrfResponse,
+  RefreshResponse,
+} from "@/interfaces/shared/auth-interface";
+import type { RetryRequestConfig } from "@/interfaces/shared/request-config-interface";
+import type { AxiosError } from "axios";
 
 // 로컬에서는 /api 상대 경로를, 배포 시에는 환경변수의 서버 주소를 사용한다.
 const baseConfig = {

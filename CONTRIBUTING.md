@@ -171,7 +171,7 @@ pnpm dev
 - 여러 도메인에서 필요한 코드는 `shared/`로 올립니다.
 
 ### 📌 파일 네이밍 규칙
-> **모든 파일명은 `kebab-case`** 로 작성합니다.
+> **파일의 기본 이름은 `kebab-case`** 로 작성하고, 아래 표에 따라 역할 접미사를 붙입니다. 타입 정의 파일의 역할 접미사는 점(`.`)으로 구분합니다.
 >
 > 단, `index.tsx`, `__root.tsx`, `detail.$id.tsx` 같은 TanStack Router 규칙 파일명과 `routeTree.gen.ts`는 예외입니다.
 
@@ -184,12 +184,12 @@ pnpm dev
 | `network/queries/` | 리소스 + `-query` | `detail-query.ts` |
 | `network/mutations/` | 동작 + `-mutation` | `send-mutation.ts` |
 | `network/services/` | 기능/역할 + `-service` | `create-service.ts` |
-| `network/types/` | 리소스 + `-type` | `detail-type.ts` |
+| `network/types/` | 리소스 + `.type` 또는 `.interface` | `order-api.type.ts`, `order-api.interface.ts` |
 | `hooks/` | use + 기능/역할 | `use-timer.ts` |
 | `stores/` | 기능 + `-store` | `form-store.ts` |
 | `constants/` | 기능 | `date-time.ts` |
 | `utils/` | 기능/역할 | `date-format.ts` |
-| `types/` | 기능 + `-type` | `form-type.ts` |
+| `types/` | 기능 + `.type` 또는 `.interface` | `user-profile.type.ts`, `request-form.interface.ts` |
 | `public/icons`, `public/images` | 간단한 설명 | `home-nav.svg` |
 | 테스트 | 대상 파일명 + `.test` (대상 파일 옆) | `date-format.test.ts` |
 

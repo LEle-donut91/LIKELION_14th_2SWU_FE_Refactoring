@@ -71,7 +71,7 @@ src/
 │  │  ├─ relation/
 │  │  ├─ card/
 │  │  └─ situation/
-│  └─ types/            # 서버와 주고받는 타입 (요청/응답)
+│  └─ types/            # API 요청·응답 정의: xxx.type.ts, xxx.interface.ts
 │     ├─ shared/
 │     ├─ home/
 │     ├─ request/
@@ -106,7 +106,7 @@ src/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ types/               # 서버 통신 외 타입 + 폼 Zod 스키마 등
+├─ types/               # 서버 통신 외 타입 정의: xxx.type.ts, xxx.interface.ts
 │  ├─ shared/
 │  ├─ home/
 │  ├─ request/

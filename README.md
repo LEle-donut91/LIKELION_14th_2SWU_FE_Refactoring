@@ -10,11 +10,11 @@
 
 ```text
 public/
-├─ fonts/               # woff2 폰트
+├─ fonts/               # ttf 폰트
 ├─ icons/               # svg 아이콘
 └─ images/              # png 등 이미지
 src/
-├─ routes/              # 라우트 정의
+├─ routes/              # TanStack Router 라우트: index.tsx, detail.$id.tsx 등
 │  ├─ __root.tsx
 │  ├─ index.tsx
 │  ├─ home/
@@ -22,91 +22,90 @@ src/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ pages/               # 페이지 컴포넌트
+├─ pages/               # 페이지 컴포넌트: request-detail-page.tsx 등
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ components/
+├─ components/          # UI 컴포넌트: option-check.tsx 등
 │  ├─ shared/
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ network/             # 서버 통신 관련
-│  ├─ api/              # axios 설정 + 도메인별 API 호출 함수
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ queries/          # useQuery 훅
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ mocks/            # MSW 핸들러
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ mutations/        # useMutation 훅
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ services/         # 서버 데이터 변환 로직
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  └─ types/            # API 요청·응답 정의: xxx.type.ts, xxx.interface.ts
-│     ├─ shared/
-│     ├─ home/
-│     ├─ request/
-│     ├─ relation/
-│     ├─ card/
-│     └─ situation/
-├─ hooks/               # 커스텀 훅
+├─ api/                 # axios 설정 및 API 호출: axios-instance.ts, detail-api.ts 등
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ queries/             # useQuery 훅: detail-query.ts 등
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ mocks/               # API 모킹용 MSW 핸들러
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ mutations/           # useMutation 훅: send-mutation.ts 등
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ services/            # 서버 데이터 변환 로직: create-service.ts 등
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ hooks/               # 커스텀 훅: use-timer.ts 등
 │  ├─ shared/           
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ stores/              # Zustand 스토어
+├─ stores/              # Zustand 스토어: form-store.ts 등
 │  ├─ shared/           
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ constants/           # 상수
+├─ constants/           # 상수 및 설정값: date-time.ts 등
 │  ├─ shared/           
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ utils/               # 유틸 함수
+├─ utils/               # 유틸 함수: date-format.ts 등
 │  ├─ shared/           
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ types/               # 서버 통신 외 타입 정의: xxx.type.ts, xxx.interface.ts
+├─ types/               # 일반 타입: user-type.ts / DTO·Model 타입: user-data.ts
+│  ├─ shared/
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ interfaces/          # 인터페이스 선언: user-interface.ts (DTO·Model 제외)
 │  ├─ shared/
 │  ├─ home/
 │  ├─ request/
@@ -120,6 +119,9 @@ src/
 ├─ index.css            # Tailwind + 전역 토큰(@theme)
 └─ routeTree.gen.ts     # 자동 생성 (직접 수정 금지)
 ```
+
+- `types/`의 `user-data.ts`에는 같은 리소스의 API 요청·응답 DTO와 프론트엔드에서 사용할 Model을 `type`으로 함께 선언합니다. 변환이 필요하지 않으면 DTO만 선언할 수 있습니다.
+- `user-type.ts`에는 일반 타입을, `interfaces/`의 `user-interface.ts`에는 인터페이스를 선언합니다. Props는 선언 문법에 따라 각각의 폴더에 배치합니다.
 
 ## 🛠️ 기술 스택
 

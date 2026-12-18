@@ -171,7 +171,7 @@ pnpm dev
 - 여러 도메인에서 필요한 코드는 `shared/`로 올립니다.
 
 ### 📌 파일 네이밍 규칙
-> **파일의 기본 이름은 `kebab-case`** 로 작성하고, 아래 표에 따라 역할 접미사를 붙입니다. 타입 정의 파일의 역할 접미사는 점(`.`)으로 구분합니다.
+> **파일의 기본 이름은 `kebab-case`** 로 작성
 >
 > 단, `index.tsx`, `__root.tsx`, `detail.$id.tsx` 같은 TanStack Router 규칙 파일명과 `routeTree.gen.ts`는 예외입니다.
 
@@ -180,18 +180,24 @@ pnpm dev
 | `routes/` | TanStack Router 규칙 (`$param`, `.`으로 경로 구분) | `detail.$id.tsx` |
 | `pages/` | 페이지명 + `-page` | `request-detail-page.tsx` |
 | `components/` | 역할 | `option-check.tsx` |
-| `network/api/` | 리소스 + `-api` | `detail-api.ts` |
-| `network/queries/` | 리소스 + `-query` | `detail-query.ts` |
-| `network/mutations/` | 동작 + `-mutation` | `send-mutation.ts` |
-| `network/services/` | 기능/역할 + `-service` | `create-service.ts` |
-| `network/types/` | 리소스 + `.type` 또는 `.interface` | `order-api.type.ts`, `order-api.interface.ts` |
+| `api/` | 리소스 + `-api` | `detail-api.ts` |
+| `queries/` | 리소스 + `-query` | `detail-query.ts` |
+| `mutations/` | 동작 + `-mutation` | `send-mutation.ts` |
+| `services/` | 기능/역할 + `-service` | `create-service.ts` |
 | `hooks/` | use + 기능/역할 | `use-timer.ts` |
 | `stores/` | 기능 + `-store` | `form-store.ts` |
 | `constants/` | 기능 | `date-time.ts` |
 | `utils/` | 기능/역할 | `date-format.ts` |
-| `types/` | 기능 + `.type` 또는 `.interface` | `user-profile.type.ts`, `request-form.interface.ts` |
+| `types/` 의 일반 type 파일 | 기능 + `-type` | `user-type.ts` |
+| `types/` 의 Model·DTO 파일 | 기능 + `-data` | `user-data.ts` |
+| `interfaces/` | 기능 + `-interface` | `user-interface.ts` |
 | `public/icons`, `public/images` | 간단한 설명 | `home-nav.svg` |
 | 테스트 | 대상 파일명 + `.test` (대상 파일 옆) | `date-format.test.ts` |
+
+- DTO: 백엔드 API 요청(Request) 및 응답(Response) 원본 타입
+- Model: API 응답(DTO)을 프론트엔드에서 쓰기 좋게 가공(매핑)한 도메인 객체
+- DTO, Model은 type으로만 선언합니다. interface로 선언하지 않습니다.
+- 같은 리소스의 DTO와 Model은 기능-data.ts에 함께 선언합니다. 변환이 필요하지 않으면 DTO만 선언할 수 있습니다.
 
 ### 🧾 코드 레벨 네이밍 규칙
 
@@ -199,15 +205,18 @@ pnpm dev
 
 | 구분 | 네이밍 규칙 | Case | 예시 |
 | --- | --- | --- | --- |
-| **컴포넌트명** | 파일명을 `PascalCase`로 변환 | `PascalCase` | `RecordCard` |
-| **변수명** | 역할/의미 명시 | `camelCase` | `recordList` |
-| **함수명** | 동작/기능 명시 | `camelCase` | `getRecord()` |
-| **Boolean 변수** | `is` / `has` / `can` + 역할 | `camelCase` | `isLoading` |
-| **상수명** | 역할/의미 명시 | `UPPER_SNAKE_CASE` | `MAX_FILE_SIZE` |
-| **Hook명** | `use` + 관리하는 기능 | `camelCase` | `useRecord()` → 기록 상태/로직 관리<br>`useAuth()` → 로그인·인증 상태/로직 관리 |
+| **컴포넌트** | 파일명을 `PascalCase`로 변환 | `PascalCase` | `RecordCard` |
+| **일반 변수** | 역할/의미 명시 | `camelCase` | `recordList` |
+| **Boolean 변수** | `is` / `has` / `can` + 역할/의미 | `camelCase` | `isLoading` |
+| **상수** | 역할/의미 명시 | `UPPER_SNAKE_CASE` | `MAX_FILE_SIZE` |
+| **일반 함수** | 기능 명시 | `camelCase` | `getRecord()` |
+| **커스텀 훅** | `use` + 기능 | `camelCase` | `useRecord()` → 기록 상태/로직 관리<br>`useAuth()` → 로그인·인증 상태/로직 관리 |
 | **Event Handler** | `handle` + 대상 + 동작 | `camelCase` | `handleRecordSave()` → 경비 기록 저장 |
-| **타입/인터페이스** | 의미 명시 | `PascalCase` | `RequestForm` |
-| **Props 타입** | 컴포넌트명 + Props | `PascalCase` | `ButtonProps` |
+| **요청 DTO 타입** | 기능 + RequestDTO | `PascalCase` | `UserRequestDTO` |
+| **응답 DTO 타입** | 기능 + ResponseDTO | `PascalCase` | `UserResponseDTO` |
+| **Model 타입** | 기능 + Model | `PascalCase` | `UserModel` |
+| **Props 타입/인터페이스** | 기능 + Props | `PascalCase` | `ButtonProps` |
+| **그 외의 타입/인터페이스** | 기능 명시 | `PascalCase` | `RequestForm` |
 
 ### 🎨 Tailwind 규칙
 > 스타일은 Tailwind만 사용하며 별도 CSS 파일(`.module.css`)을 만들지 않습니다. 전역 토큰은 `index.css`의 `@theme`에서 관리합니다.

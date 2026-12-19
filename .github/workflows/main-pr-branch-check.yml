@@ -1,4 +1,4 @@
-name: Allow PR only from develop
+name: main 대상 PR의 소스 브랜치 검사
 
 on:
   pull_request:

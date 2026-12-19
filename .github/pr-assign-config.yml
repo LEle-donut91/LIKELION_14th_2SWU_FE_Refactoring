@@ -1,0 +1,5 @@
+# PR 작성자를 자동으로 Assignee로 지정
+addAssignees: author
+
+# 리뷰어 자동 할당 비활성화
+addReviewers: false

@@ -1,4 +1,4 @@
-name: Close Linked Issue on PR Merge
+name: PR 병합 시 이슈 자동 닫기
 
 on:
   pull_request:

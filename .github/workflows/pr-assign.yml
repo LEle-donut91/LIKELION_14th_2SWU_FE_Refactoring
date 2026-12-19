@@ -1,4 +1,4 @@
-name: "Auto Assign"
+name: PR assignee 자동 지정
 on:
   pull_request:
     types: [opened, ready_for_review]
@@ -10,8 +10,8 @@ jobs:
   add-reviews:
     runs-on: ubuntu-latest
     steps:
-      - name: 해당 PR의 assignee와 reviewer 자동 설정
+      - name: PR 작성자를 담당자(assignee)로 자동 지정
         uses: kentaro-m/auto-assign-action@v2.0.0
         with:
-          configuration-path: ".github/auto_assign.yml" # 설정 파일 경로 지정
+          configuration-path: ".github/pr-assign-config.yml" # 설정 파일 경로 지정
           repo-token: "${{ secrets.GITHUB_TOKEN }}"

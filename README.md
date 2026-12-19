@@ -154,6 +154,8 @@ src/
 | 바텀시트 | react-modal-sheet | 바텀시트 |
 | 애니메이션 | Motion | 바텀시트 애니메이션 의존성 |
 | 토스트 | Sonner | 토스트 알림 |
+| 스켈레톤 로딩 | react-loading-skeleton | GET 요청의 로딩 UI |
+| 로딩 스피너 | react-spinner | POST·DELETE·PATCH 요청의 로딩 UI |
 
 ### 품질 · 개발 도구
 

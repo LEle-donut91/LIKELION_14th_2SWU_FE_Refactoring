@@ -49,7 +49,7 @@ src/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ mocks/               # API 모킹용 MSW 핸들러
+├─ mocks/               # JSON 형식의 mock 데이터
 │  ├─ shared/
 │  ├─ home/
 │  ├─ request/
@@ -153,7 +153,7 @@ src/
 | 모달 | react-modal | 모달 |
 | 바텀시트 | react-modal-sheet | 바텀시트 |
 | 애니메이션 | Motion | 바텀시트 애니메이션 의존성 |
-| 토스트 | Sonner | 공통 알림 및 자동 닫힘 |
+| 토스트 | Sonner | 토스트 알림 |
 
 ### 품질 · 개발 도구
 

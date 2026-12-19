@@ -4,23 +4,21 @@ import {
 } from "@/utils/request/date-time-format";
 import { toUniqueNumberIds } from "@/utils/request/get-safety-card-info";
 
-import type {
-  RequestForm,
-  RequestEditChanges,
-} from "@/interfaces/request/form-interface";
+import type { RequestForm } from "@/interfaces/request/form-interface";
+import type { RequestEditRequestDTO } from "@/types/request/request-data";
 
 /**
  * @function getEditChanges
  * @description 수정 전 폼과 비교해 바뀐 필드만 API payload 형식으로 반환한다.
  * @param form - 현재 요청 입력값.
  * @param before - 수정 전 비교 기준 입력값.
- * @returns RequestEditChanges
+ * @returns RequestEditRequestDTO - 변경한 필드만 포함하는 요청 데이터.
  */
 export const getEditChanges = (
   form: RequestForm,
   before: RequestForm,
-): RequestEditChanges => {
-  const payload: RequestEditChanges = {};
+): RequestEditRequestDTO => {
+  const payload: RequestEditRequestDTO = {};
   // 시작 일시 입력 객체를 Date로 바꿔 실제 시각을 비교한다.
   const start = toDateFromInput(form.startDateTime);
   const originalStart = toDateFromInput(before.startDateTime);

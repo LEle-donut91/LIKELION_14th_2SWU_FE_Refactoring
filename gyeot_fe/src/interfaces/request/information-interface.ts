@@ -28,21 +28,6 @@ export interface InformationItem {
 }
 
 /**
- * @interface InformationResponse
- * @description 공개 항목 선택지의 분류별 응답.
- * @property data - 분류별 공개 정보 응답 데이터.
- * @property data.categories - 공개 정보 분류 목록.
- * @property data.categories.items - 해당 분류의 정보 항목 목록.
- */
-export interface InformationResponse {
-  data?: {
-    categories?: {
-      items?: InformationItem[];
-    }[];
-  };
-}
-
-/**
  * @interface InformationSelectionOptions
  * @description 선택 상태의 민감정보 포함 여부와 기본 선택 일치 여부 계산에 필요한 값.
  * @property defaultIds - 기본 선택 정보의 식별자 목록.

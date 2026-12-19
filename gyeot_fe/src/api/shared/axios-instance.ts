@@ -8,11 +8,11 @@ import {
   setAccessToken,
 } from "./access-token";
 
-import type {
-  CsrfResponse,
-  RefreshResponse,
-} from "@/interfaces/shared/auth-interface";
 import type { RetryRequestConfig } from "@/interfaces/shared/request-config-interface";
+import type {
+  CsrfResponseDTO,
+  RefreshResponseDTO,
+} from "@/types/shared/auth-data";
 import type { AxiosError } from "axios";
 
 // 로컬에서는 /api 상대 경로를, 배포 시에는 환경변수의 서버 주소를 사용한다.
@@ -34,7 +34,7 @@ const NO_REFRESH_URLS: string[] = [
 ];
 
 export const getCsrfHeaders = async () => {
-  const response = await authClient.get<CsrfResponse>(AUTH_API_URLS.csrf);
+  const response = await authClient.get<CsrfResponseDTO>(AUTH_API_URLS.csrf);
   return { "X-XSRF-TOKEN": response.data.data.token };
 };
 
@@ -44,7 +44,7 @@ export const refreshAccessToken = (): Promise<string> => {
   if (!refreshPromise) {
     refreshPromise = (async () => {
       const headers = await getCsrfHeaders();
-      const response = await authClient.post<RefreshResponse>(
+      const response = await authClient.post<RefreshResponseDTO>(
         AUTH_API_URLS.refresh,
         null,
         { headers },

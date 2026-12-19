@@ -21,9 +21,9 @@ import {
 import type {
   InformationItem,
   InformationSelectionOptions,
-  InformationResponse,
 } from "@/interfaces/request/information-interface";
 import type { RequestId } from "@/types/request/id-type";
+import type { InformationResponseDTO } from "@/types/request/information-data";
 
 /**
  * @function getSafetyCardInfoTitle
@@ -245,7 +245,7 @@ export const toUniqueNumberIds = (
  * @returns InformationItem[]
  */
 export const flattenInformationItems = (
-  response: InformationResponse | null | undefined,
+  response: InformationResponseDTO | null | undefined,
 ): InformationItem[] =>
   (response?.data?.categories ?? []).flatMap(
     (category) => category.items ?? [],

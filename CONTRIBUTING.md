@@ -94,8 +94,6 @@ pnpm dev
 ### 🚀 4. main으로 병합 (배포)
 
 > 해당 작업은 `develop`에서 충분한 테스트를 거친 뒤, FE 파트장이 진행
->
-> 단, `.github/` 설정이나 `.md` 문서의 변경 사항을 default 브랜치(`main`)에 반영해야 할 때도 진행 가능함
 
 1. Release Issue 템플릿으로 이슈를 생성
 
@@ -107,7 +105,11 @@ pnpm dev
 
 5. 별도 리뷰 승인 없이 **Create a merge commit** 방식으로 병합
 
-6. 배포 결과와 실제 서비스 동작을 확인
+6. 최초 배포인 경우 GitHub 저장소의 default 브랜치를 `develop`에서 `main`으로 변경
+
+7. Vercel에서 FE 배포 진행
+
+8. 배포 결과와 실제 서비스 동작을 확인
 
 ## 🌿 Git 브랜치 전략
 
@@ -117,9 +119,17 @@ pnpm dev
 
 | 브랜치 | 설명 |
 | --- | --- |
-| `main` | 배포 가능한 안정 상태 (default 브랜치) |
+| `main` | 배포 가능한 안정 상태를 유지하는 브랜치 |
 | `develop` | 각 기능 브랜치가 merge되는 통합 개발 브랜치 |
 | `기능 브랜치` | `develop`에서 분기하여 개별 이슈를 작업하는 브랜치 |
+
+### 기본 브랜치 운영
+
+- Vercel 최초 배포 전까지 GitHub 저장소의 default 브랜치는 `develop`으로 설정합니다.
+
+- Vercel 최초 배포 직전에 default 브랜치를 `main`으로 변경한 뒤, FE 배포를 진행합니다.
+
+- 최초 배포 이후에는 default 브랜치를 `main`으로 유지합니다.
 
 ### 브랜치 보호 및 병합 규칙
 
@@ -194,11 +204,23 @@ pnpm dev
 
 - 아이콘·이미지·폰트는 `public/`에만 추가합니다.
 
-- 도메인 폴더와 `shared/` 아래에는 **별도의 하위 폴더를 만들지 않습니다.**
+- `routes/`에는 경로 정의·페이지 연결·라우트 설정을, `pages/`에는 페이지 단위의 화면 구성과 데이터·이벤트 연결을, `components/`에는 UI 요소의 표시와 상호작용을 담당하는 코드를 담습니다.
 
-- `shared/`에서 도메인 폴더를 import하거나, 서로 다른 도메인 간에 import하는 것은 금지합니다.
+- 상수는 `constants/`에, 계산·변환·검증 함수 등은 `utils/`에 배치합니다.
 
-- 여러 도메인에서 필요한 코드는 `shared/`로 올립니다.
+- `api/`에는 axios 공통 설정, 토큰 관리, 서버에 HTTP 요청을 보내고 응답을 받는 로직만을 넣습니다. 요청 Model을 DTO로 변환하거나, 응답 DTO를 Model로 변환하는 로직은 `services/`에 작성합니다.
+
+- TanStack Query의 `useQuery`를 사용하는 조회 훅은 `queries/`에, `useMutation`을 사용하는 변경 훅은 `mutations/`에 넣습니다.
+
+- 그 외의 커스텀 훅은 `hooks/`에, Zustand를 사용하는 클라이언트 상태 및 상태 변경 로직은 `stores/`에 넣습니다.
+
+- Props 타입·인터페이스는 해당 컴포넌트 파일에 선언하고, 그 외 타입·인터페이스는 `types/`에 배치합니다.
+
+- 도메인 전용 코드는 각 역할별 디렉터리의 도메인 폴더에, 공통 코드는 해당 디렉터리 바로 아래에 배치합니다. (단, 여러 도메인에서 사용하는 공통 컴포넌트는 `components/layout/`에 배치합니다.)
+
+- 공통 코드에서 도메인 전용 코드를 import하거나, 서로 다른 도메인 간에 import하는 것은 금지합니다.
+
+- `README.md`의 디렉터리 구조에 명시되지 않은 폴더는 따로 만들지 않습니다. 필요한 경우 FE 팀 내 논의를 거친 뒤 추가합니다.
 
 ### 📌 파일 네이밍 규칙
 
@@ -211,7 +233,7 @@ pnpm dev
 | `routes/` | TanStack Router 규칙 (`$param`, `.`으로 경로 구분) | `detail.$id.tsx` |
 | `pages/` | 페이지명 + `-page` | `request-detail-page.tsx` |
 | `components/` | 역할 | `option-check.tsx` |
-| `api/` | 리소스 + `-api` | `detail-api.ts` |
+| `api/` | API 호출: 리소스 + `-api` / 공통 설정·토큰 관리: 역할에 따라 명명 | `detail-api.ts`, `axios-instance.ts`, `access-token.ts` |
 | `queries/` | 리소스 + `-query` | `detail-query.ts` |
 | `mutations/` | 동작 + `-mutation` | `send-mutation.ts` |
 | `services/` | 기능/역할 + `-service` | `create-service.ts` |
@@ -221,17 +243,16 @@ pnpm dev
 | `utils/` | 기능/역할 | `date-format.ts` |
 | `types/` 의 일반 type 파일 | 기능 + `-type` | `user-type.ts` |
 | `types/` 의 Model·DTO 파일 | 기능 + `-data` | `user-data.ts` |
-| `interfaces/` | 기능 + `-interface` | `user-interface.ts` |
 | `public/icons`, `public/images` | 간단한 설명 | `home-nav.svg` |
 | 테스트 | 대상 파일명 + `.test` (대상 파일 옆) | `date-format.test.ts` |
 
 - DTO: 백엔드 API 요청(Request) 및 응답(Response) 원본 타입
 
-- Model: API 응답(DTO)을 프론트엔드에서 쓰기 좋게 가공(매핑)한 도메인 객체
+- Model: API 요청·응답(DTO)을 프론트엔드에서 쓰기 좋게 가공(매핑)한 도메인 객체
 
-- DTO, Model은 type으로만 선언합니다. interface로 선언하지 않습니다.
+- 객체 타입을 선언할 때는 `interface`를 우선 사용합니다. 객체 타입이 아니거나, 유니언·매핑 타입처럼 `type`이 필요한 경우엔 `type`을 사용합니다.
 
-- 같은 리소스의 DTO와 Model은 기능-data.ts에 함께 선언합니다. 변환이 필요하지 않으면 DTO만 선언할 수 있습니다.
+- API 요청·응답 DTO와 프론트엔드에서 사용할 Model은 `*-data.ts`에 선언하고, 그 외의 타입은 `*-type.ts`에 선언합니다.
 
 ### 🧾 코드 레벨 네이밍 규칙
 
@@ -248,9 +269,10 @@ pnpm dev
 | **Event Handler** | `handle` + 대상 + 동작 | `camelCase` | `handleRecordSave()` → 경비 기록 저장 |
 | **요청 DTO 타입** | 기능 + RequestDTO | `PascalCase` | `UserRequestDTO` |
 | **응답 DTO 타입** | 기능 + ResponseDTO | `PascalCase` | `UserResponseDTO` |
-| **Model 타입** | 기능 + Model | `PascalCase` | `UserModel` |
-| **Props 타입/인터페이스** | 기능 + Props | `PascalCase` | `ButtonProps` |
-| **그 외의 타입/인터페이스** | 기능 명시 | `PascalCase` | `RequestForm` |
+| **요청 Model 타입** | 기능 + Model | `PascalCase` | `UserRequestModel` |
+| **응답 Model 타입** | 기능 + Model | `PascalCase` | `UserResponseModel` |
+| **Props 타입** | 기능 + Props | `PascalCase` | `ButtonProps` |
+| **그 외의 타입** | 기능 명시 | `PascalCase` | `RequestForm` |
 
 ### 🎨 Tailwind 규칙
 
@@ -266,9 +288,9 @@ pnpm dev
 
 - `**/*.{ts,tsx}`에 JavaScript·TypeScript 권장 규칙, React Hooks 권장 규칙, React Refresh의 Vite 규칙을 적용합니다. `dist/`는 검사에서 제외합니다.
 
-- import는 `eslint-plugin-import`의 권장·TypeScript 규칙으로 검사합니다. TypeScript 경로 해석은 `tsconfig.json`을 기준으로 하며, `@/**`는 내부 모듈로 분류합니다.
+- import는 `eslint-plugin-import`의 권장·TypeScript 규칙으로 검사합니다. TypeScript 경로 해석은 `tsconfig.app.json`을 기준으로 하며, `@/**`는 내부 모듈로 분류합니다.
 
-- `import/no-restricted-paths`로 `shared/` → 도메인 및 서로 다른 도메인 간 import를 **오류(error)** 로 처리합니다. 상대 경로와 별칭 모두 해석된 실제 파일 경로를 기준으로 검사합니다.
+- `import/no-restricted-paths`로 서로 다른 도메인 간 import를 **오류(error)** 로 처리합니다. 상대 경로와 별칭 모두 해석된 실제 파일 경로를 기준으로 검사합니다.
 
   - 검사 대상 도메인: `home`, `request`, `relation`, `card`, `situation`. 도메인을 추가하면 `eslint.config.js`의 `domains` 목록에도 추가합니다.
 
@@ -351,7 +373,7 @@ print("로그인 성공 (Login success)")
 | 이슈 종료 | 이슈 Close 자동 처리 | X | - | [issue-close.yml](.github/workflows/issue-close.yml) |
 | PR 담당자 | PR Assignee 자동 지정 | X | - | [pr-assign.yml](.github/workflows/pr-assign.yml) |
 | PR 라벨 | PR Label 자동 적용 | X | - | [pr-label.yml](.github/workflows/pr-label.yml) |
-| Source 브랜치 검사 | Source 브랜치가 `develop`인지 검사 | O | `main` | [check-pr-branch.yml](.github/workflows/check-pr-branch.yml) |
+| Source 브랜치 검사 | Source 브랜치가 `develop`인지 검사 | O | `main` | [main-pr-branch-check.yml](.github/workflows/main-pr-branch-check.yml) |
 | CI | 포맷, 린트 및 빌드 등 검사 | O | `main`, `develop` | [ci.yml](.github/workflows/ci.yml) |
 
 ### 작업 시 참고 사항

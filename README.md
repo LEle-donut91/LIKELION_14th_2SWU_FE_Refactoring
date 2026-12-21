@@ -15,98 +15,81 @@ public/
 └─ images/              # png 등 이미지
 src/
 ├─ routes/              # TanStack Router 라우트: index.tsx, detail.$id.tsx 등
-│  ├─ __root.tsx
-│  ├─ index.tsx
+│  ├─ __root.tsx        # 모든 페이지를 감싸는 최상위 라우트
+│  ├─ index.tsx         # / 주소 접속 시 보여줄 페이지를 지정하는 라우트
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ pages/               # 페이지 컴포넌트: request-detail-page.tsx 등
+├─ pages/               # 페이지 컴포넌트
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ components/          # UI 컴포넌트: option-check.tsx 등
-│  ├─ shared/
+├─ components/          # UI 컴포넌트
+│  ├─ layout/           # 여러 도메인에서 사용하는 공통 컴포넌트
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ api/                 # axios 설정 및 API 호출: axios-instance.ts, detail-api.ts 등
-│  ├─ shared/
+├─ api/                 # axios 설정 및 API 호출 함수
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ queries/             # useQuery 훅: detail-query.ts 등
-│  ├─ shared/
+├─ queries/             # useQuery 훅
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
 ├─ mocks/               # JSON 형식의 mock 데이터
-│  ├─ shared/
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ mutations/           # useMutation 훅: send-mutation.ts 등
-│  ├─ shared/
+├─ mutations/           # useMutation 훅
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ services/            # 서버 데이터 변환 로직: create-service.ts 등
-│  ├─ shared/
+├─ services/            # 요청·응답 DTO와 Model 간 변환 로직
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ hooks/               # 커스텀 훅: use-timer.ts 등
-│  ├─ shared/           
+├─ hooks/               # 커스텀 훅      
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ stores/              # Zustand 스토어: form-store.ts 등
-│  ├─ shared/           
+├─ stores/              # Zustand 스토어       
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ constants/           # 상수 및 설정값: date-time.ts 등
-│  ├─ shared/           
+├─ constants/           # 상수   
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ utils/               # 유틸 함수: date-format.ts 등
-│  ├─ shared/           
+├─ utils/               # 유틸 함수        
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ types/               # 일반 타입: user-type.ts / DTO·Model 타입: user-data.ts
-│  ├─ shared/
-│  ├─ home/
-│  ├─ request/
-│  ├─ relation/
-│  ├─ card/
-│  └─ situation/
-├─ interfaces/          # 인터페이스 선언: user-interface.ts (DTO·Model 제외)
-│  ├─ shared/
+├─ types/               # 타입 선언
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
@@ -117,9 +100,6 @@ src/
 ├─ index.css            # Tailwind + 전역 토큰(@theme)
 └─ routeTree.gen.ts     # 자동 생성 (직접 수정 금지)
 ```
-
-- `types/`의 `user-data.ts`에는 같은 리소스의 API 요청·응답 DTO와 프론트엔드에서 사용할 Model을 `type`으로 함께 선언합니다. 변환이 필요하지 않으면 DTO만 선언할 수 있습니다.
-- `user-type.ts`에는 일반 타입을, `interfaces/`의 `user-interface.ts`에는 인터페이스를 선언합니다. Props는 선언 문법에 따라 각각의 폴더에 배치합니다.
 
 ## 🛠️ 기술 스택
 
@@ -141,7 +121,7 @@ src/
 | 서버 상태 | TanStack Query | API 조회·캐싱·mutation |
 | 클라이언트 상태 | Zustand | 요청 폼 입력값 등 |
 | HTTP 클라이언트 | axios | API 호출, 토큰 재발급 인터셉터 |
-| 검증 | Zod | 폼 검증, API 응답 타입 추론 |
+| 검증 | Zod (미확정) | 폼 검증, API 응답 타입 추론 |
 | 날짜 | date-fns | 날짜 계산·포맷 (ko locale) |
 
 ### 스타일 · UI
@@ -163,5 +143,5 @@ src/
 | --- | --- | --- |
 | 린트 | ESLint | TypeScript·React Hooks·import 순서 및 도메인 간 참조 규칙 검사 |
 | 포맷 | Prettier | 코드 포맷, Tailwind 클래스 정렬 |
-| 테스트 | Vitest, Testing Library | 유틸·검증 로직 단위 테스트 |
-| API 모킹 | MSW | 테스트·개발용 API 목 서버 |
+| 테스트 | Vitest, Testing Library (미확정) | 유틸·검증 로직 단위 테스트 |
+| API 모킹 | MSW (미확정) | 테스트·개발용 API 목 서버 |

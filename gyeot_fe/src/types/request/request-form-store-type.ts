@@ -1,9 +1,9 @@
-import type { RequestForm } from "@/interfaces/request/form-interface";
+import type { RequestForm } from "@/types/request/form-type";
+import type { RequestId } from "@/types/request/id-type";
 import type {
   RequestSituation,
   RequestUser,
-} from "@/interfaces/request/selection-interface";
-import type { RequestId } from "@/types/request/id-type";
+} from "@/types/request/selection-type";
 
 /**
  * @interface RequestFormStore

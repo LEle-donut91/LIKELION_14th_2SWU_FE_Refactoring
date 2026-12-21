@@ -10,14 +10,3 @@ export interface UserOrderItem {
   userName: string;
   state?: string | null;
 }
-
-/**
- * @interface UserOrderProps
- * @description 부탁 순서 카드 목록의 속성.
- * @property title - 목록 제목.
- * @property orderList - 부탁 순서대로 표시할 사용자 목록.
- */
-export interface UserOrderProps {
-  title: string;
-  orderList: UserOrderItem[];
-}

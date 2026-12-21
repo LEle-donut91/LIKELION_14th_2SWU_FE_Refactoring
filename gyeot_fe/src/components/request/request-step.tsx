@@ -3,7 +3,7 @@ import {
   REQUEST_STEP_LABELS,
   REQUEST_STEP_ORDER,
 } from "@/constants/request/request-detail";
-import { cn } from "@/utils/shared/cn";
+import { cn } from "@/utils/cn";
 
 /**
  * @interface RequestStepProps

@@ -1,6 +1,6 @@
 import { DATE_TIME_OPTION_CONFIGS } from "@/constants/request/date-time";
+import { cn } from "@/utils/cn";
 import { getValidatedNumericValue } from "@/utils/request/validate-input";
-import { cn } from "@/utils/shared/cn";
 
 import type { ChangeEvent } from "react";
 

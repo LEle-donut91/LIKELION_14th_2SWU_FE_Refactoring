@@ -6,7 +6,7 @@ import {
 } from "date-fns";
 import { ko } from "date-fns/locale";
 
-import type { DateValue } from "@/types/shared/date-value-type";
+import type { DateValue } from "@/types/date-value-type";
 
 // 홈 화면 날짜/시간 표시용 유틸리티
 // 모든 함수는 Date 객체 또는 ISO 문자열을 받는다.

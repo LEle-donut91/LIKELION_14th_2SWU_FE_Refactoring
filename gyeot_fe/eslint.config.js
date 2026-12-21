@@ -11,12 +11,6 @@ const domains = ["home", "request", "relation", "card", "situation"];
 const domainPath = (domain) => `./src/**/${domain}/**/*`;
 
 const restrictedZones = [
-  // shared → 모든 도메인 금지
-  {
-    target: "./src/**/shared/**/*",
-    from: domains.map(domainPath),
-    message: "shared에서는 도메인 폴더를 import할 수 없습니다.",
-  },
   // 각 도메인 → 다른 도메인 금지
   ...domains.map((domain) => ({
     target: domainPath(domain),

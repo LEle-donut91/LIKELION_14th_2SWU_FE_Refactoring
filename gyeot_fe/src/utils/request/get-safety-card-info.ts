@@ -13,10 +13,7 @@ import {
   RECEIVED_INFO_DEFAULT_UNAVAILABLE_MESSAGE,
 } from "@/constants/request/received-info";
 import { INFORMATION_SHEET_DESCRIPTION_TEXT } from "@/constants/request/request-form";
-import {
-  formatMonthDay,
-  formatFullKoreanDate,
-} from "@/utils/shared/date-format";
+import { formatMonthDay, formatFullKoreanDate } from "@/utils/date-format";
 
 import type { RequestId } from "@/types/request/id-type";
 import type { InformationResponseDTO } from "@/types/request/information-data";

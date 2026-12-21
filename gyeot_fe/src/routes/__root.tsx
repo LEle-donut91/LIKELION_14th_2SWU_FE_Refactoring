@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 
-import Toast from "@/components/shared/toast";
+import Toast from "@/components/layout/toast";
 
 export const Route = createRootRoute({
   component: () => (

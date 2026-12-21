@@ -1,4 +1,4 @@
-import { cn } from "@/utils/shared/cn";
+import { cn } from "@/utils/cn";
 
 /**
  * @interface UserOptionProps

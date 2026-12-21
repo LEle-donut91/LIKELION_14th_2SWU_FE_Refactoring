@@ -1,4 +1,4 @@
-import { cn } from "@/utils/shared/cn";
+import { cn } from "@/utils/cn";
 
 import type { ReactNode } from "react";
 

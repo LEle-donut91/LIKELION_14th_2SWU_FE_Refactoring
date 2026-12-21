@@ -32,9 +32,8 @@ import {
 import { toMinutes } from "@/utils/request/due-date-format";
 import { getEditChanges } from "@/utils/request/get-edit-changes";
 
-import type { RequestForm } from "@/interfaces/request/form-interface";
 import type { DateTimeInput } from "@/types/request/date-time-type";
-import type { RequestErrors } from "@/types/request/form-type";
+import type { RequestForm, RequestErrors } from "@/types/request/form-type";
 
 /**
  * @function getValidatedNumericValue

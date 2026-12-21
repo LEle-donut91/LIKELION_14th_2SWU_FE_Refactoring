@@ -1,7 +1,32 @@
 import Modal from "react-modal";
 
-import type { DefaultModalProps } from "@/interfaces/shared/default-modal-interface";
+/**
+ * @interface DefaultModalProps
+ * @description 공통 확인 모달 컴포넌트의 속성.
+ * @property modalOpen - 모달 열림 여부.
+ * @property setModalOpen - 모달 열림 상태 변경 함수.
+ * @property title - 표시할 제목.
+ * @property description - 표시할 설명.
+ * @property cancelTxt - 취소 버튼 문구.
+ * @property confirmTxt - 확인 버튼 문구.
+ * @property onConfirmClick - 확인 버튼 클릭 함수.
+ */
+interface DefaultModalProps {
+  modalOpen: boolean;
+  setModalOpen: (open: boolean) => void;
+  title: string;
+  description?: string;
+  cancelTxt: string;
+  confirmTxt: string;
+  onConfirmClick: () => void;
+}
 
+/**
+ * @function DefaultModal
+ * @description DefaultModal 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function DefaultModal({
   modalOpen,
   setModalOpen,

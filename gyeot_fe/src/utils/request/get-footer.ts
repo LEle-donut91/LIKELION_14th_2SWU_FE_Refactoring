@@ -7,7 +7,7 @@ import {
   ASSIGNEE_FOOTER_KEY,
 } from "@/constants/request/footer";
 
-import type { FooterConfig } from "@/interfaces/request/footer-interface";
+import type { FooterConfig } from "@/types/request/footer-type";
 
 /**
  * @function getAllowedFooter

@@ -4,7 +4,7 @@ import {
 } from "@/utils/request/date-time-format";
 import { toUniqueNumberIds } from "@/utils/request/get-safety-card-info";
 
-import type { RequestForm } from "@/interfaces/request/form-interface";
+import type { RequestForm } from "@/types/request/form-type";
 import type { RequestEditRequestDTO } from "@/types/request/request-data";
 
 /**

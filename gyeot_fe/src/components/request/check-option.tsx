@@ -1,7 +1,27 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { CheckOptionProps } from "@/interfaces/request/check-option-interface";
+/**
+ * @interface CheckOptionProps
+ * @description 공개 정보 체크박스 선택 컴포넌트의 속성.
+ * @property data - 표시할 항목 목록.
+ * @property data.id - 고유 식별자.
+ * @property data.title - 표시할 제목.
+ * @property data.description - 표시할 설명.
+ * @property checkedValue - 선택한 항목의 식별자 목록.
+ * @property onChecked - 체크 항목 변경 함수.
+ */
+interface CheckOptionProps {
+  data?: { id: string; title: string; description?: string }[];
+  checkedValue: string[];
+  onChecked: (value: string[]) => void;
+}
 
+/**
+ * @function CheckOption
+ * @description CheckOption 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function CheckOption({
   data = [], // 안심카드 정보 목록 [{ id, title, description }, ...]
   checkedValue, // 현재 전체 그룹에서 체크된 체크박스 버튼의 ID 배열

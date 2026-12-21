@@ -17,7 +17,7 @@ import type {
   RequestAssignment,
   RequestNoticeFlags,
   RequestNotice,
-} from "@/interfaces/request/detail-interface";
+} from "@/types/request/detail-type";
 
 /**
  * @function getTargetNotice

@@ -1,7 +1,33 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { SituationOptionProps } from "@/interfaces/request/situation-option-interface";
+/**
+ * @interface SituationOptionProps
+ * @description 상황 선택 컴포넌트의 속성.
+ * @property data - 표시할 항목 목록.
+ * @property data.id - 고유 식별자.
+ * @property data.title - 표시할 제목.
+ * @property data.dateRangeText - 상황 기간 표시 문구.
+ * @property data.joinCount - 상황 참여자 수.
+ * @property selectedValue - 선택한 항목의 식별자.
+ * @property onSelect - 항목 선택 함수.
+ */
+interface SituationOptionProps {
+  data?: {
+    id: string;
+    title: string;
+    dateRangeText?: string;
+    joinCount?: number;
+  }[];
+  selectedValue?: string;
+  onSelect: (value: string) => void;
+}
 
+/**
+ * @function SituationOption
+ * @description SituationOption 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function SituationOption({
   data = [], // 상황 목록 [{ id, title, dateRangeText, joinCount }, ...]
   selectedValue, // 현재 전체 그룹에서 선택된 라디오 버튼의 ID

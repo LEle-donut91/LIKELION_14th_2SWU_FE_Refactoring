@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import type { RequestErrorStore } from "@/interfaces/request/request-error-store-interface";
+import type { RequestErrorStore } from "@/types/request/request-error-store-type";
 
 /**
  * @function useRequestErrorStore

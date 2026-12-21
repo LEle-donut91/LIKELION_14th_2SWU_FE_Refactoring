@@ -1,19 +1,38 @@
 import { useState } from "react";
 import { Sheet } from "react-modal-sheet";
 
-import type { DefaultSheetProps } from "@/interfaces/shared/default-sheet-interface";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 /**
- * 라디오 + 체크박스 선택용 바텀시트
- *
- * - title / description : 상단 안내 문구
- * - value               : 부모가 가진 실제 선택 값(id) (시트가 열릴 때마다 임시 상태로 복사됨)
- * - onConfirm           : [확인] 클릭 시 임시 선택 값을 부모에게 전달
- * - children            : (tempValue, setTempValue) => ReactNode
- *                         시트 안에 들어갈 SituationOption / UserOption 등을 부모 컴포넌트에서 직접 주입
- * - confirmText         : 하단 버튼 문구 (기본값 "확인")
- * - getIsConfirmDisabled: (tempValue) => boolean, true면 하단 버튼 비활성화 (기본값: 항상 활성)
- * - description은 없으면 표시하지 않음
+ * @interface DefaultSheetProps
+ * @description 임시 선택값을 관리하는 공통 시트 컴포넌트의 속성.
+ * @property isOpen - 시트 열림 여부.
+ * @property onClose - 시트 닫기 함수.
+ * @property title - 표시할 제목.
+ * @property description - 표시할 설명.
+ * @property value - 현재 입력값 또는 선택값.
+ * @property onConfirm - 임시 선택값 확정 함수.
+ * @property children - 임시 선택값과 갱신 함수를 받아 내용을 렌더링하는 함수.
+ * @property confirmText - 확인 버튼 문구.
+ * @property getIsConfirmDisabled - 확인 버튼 비활성화 여부 판단 함수.
+ */
+interface DefaultSheetProps<T> {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  description?: string;
+  value: T;
+  onConfirm?: (value: T) => void;
+  children: (value: T, setValue: Dispatch<SetStateAction<T>>) => ReactNode;
+  confirmText?: string;
+  getIsConfirmDisabled?: (value: T) => boolean;
+}
+
+/**
+ * @function DefaultSheet
+ * @description DefaultSheet 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
  */
 function DefaultSheet<T>({
   isOpen,

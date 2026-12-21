@@ -1,7 +1,30 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { SmallFooterProps } from "@/interfaces/shared/small-footer-interface";
+/**
+ * @interface SmallFooterProps
+ * @description 두 개의 하단 버튼 컴포넌트의 속성.
+ * @property leftType - 왼쪽 버튼 스타일.
+ * @property rightType - 오른쪽 버튼 스타일.
+ * @property leftTitle - 왼쪽 버튼 문구.
+ * @property rightTitle - 오른쪽 버튼 문구.
+ * @property leftOnClick - 왼쪽 버튼 클릭 함수.
+ * @property rightOnClick - 오른쪽 버튼 클릭 함수.
+ */
+interface SmallFooterProps {
+  leftType?: "primary" | "secondary" | "tertiary";
+  rightType?: "primary" | "secondary" | "tertiary";
+  leftTitle: string;
+  rightTitle: string;
+  leftOnClick?: () => void;
+  rightOnClick?: () => void;
+}
 
+/**
+ * @function SmallFooter
+ * @description SmallFooter 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function SmallFooter({
   leftType = "secondary",
   rightType = "primary",

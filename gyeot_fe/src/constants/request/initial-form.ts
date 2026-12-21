@@ -1,4 +1,4 @@
-import type { RequestForm } from "@/interfaces/request/form-interface";
+import type { RequestForm } from "@/types/request/form-type";
 
 /**
  * @constant INITIAL_FORM

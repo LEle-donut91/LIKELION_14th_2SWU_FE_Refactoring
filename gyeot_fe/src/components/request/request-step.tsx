@@ -5,11 +5,22 @@ import {
 } from "@/constants/request/request-detail";
 import { cn } from "@/utils/shared/cn";
 
-import type { RequestStepProps } from "@/interfaces/request/request-step-interface";
+/**
+ * @interface RequestStepProps
+ * @description 요청 진행 단계 컴포넌트의 속성.
+ * @property isRequester - 현재 사용자가 요청자인지 여부.
+ * @property state - 요청 진행 상태.
+ */
+interface RequestStepProps {
+  isRequester?: boolean;
+  state: string;
+}
 
 /**
- * @param isRequester 현재 사용자가 요청자인지 여부를 나타내는 Boolean(true/false) 값
- * @param state 현재 요청의 진행 상태
+ * @function RequestStep
+ * @description RequestStep 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
  */
 function RequestStep({ isRequester, state }: RequestStepProps) {
   // 요청자 화면일 때만 "요청" 단계 표시

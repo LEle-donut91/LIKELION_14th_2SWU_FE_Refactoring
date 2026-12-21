@@ -8,11 +8,11 @@ import {
   setAccessToken,
 } from "./access-token";
 
-import type { RetryRequestConfig } from "@/interfaces/shared/request-config-interface";
 import type {
   CsrfResponseDTO,
   RefreshResponseDTO,
 } from "@/types/shared/auth-data";
+import type { RetryRequestConfig } from "@/types/shared/request-config-type";
 import type { AxiosError } from "axios";
 
 // 로컬에서는 /api 상대 경로를, 배포 시에는 환경변수의 서버 주소를 사용한다.

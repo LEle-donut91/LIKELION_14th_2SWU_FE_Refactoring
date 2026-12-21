@@ -3,7 +3,18 @@ import {
   USER_ORDER_STATE_TEXT,
 } from "@/constants/request/request-detail";
 
-import type { UserOrderProps } from "@/interfaces/request/user-order-interface";
+import type { UserOrderItem } from "@/types/request/user-order-type";
+
+/**
+ * @interface UserOrderProps
+ * @description 부탁 순서 카드 목록의 속성.
+ * @property title - 목록 제목.
+ * @property orderList - 부탁 순서대로 표시할 사용자 목록.
+ */
+interface UserOrderProps {
+  title: string;
+  orderList: UserOrderItem[];
+}
 
 /**
  * @function UserOrder

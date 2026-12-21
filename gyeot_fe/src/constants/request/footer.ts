@@ -1,6 +1,6 @@
 import { REQUEST_ACTION } from "@/constants/request/enum";
 
-import type { FooterConfig } from "@/interfaces/request/footer-interface";
+import type { FooterConfig } from "@/types/request/footer-type";
 
 /**
  * @constant FOOTER_ACTIONS

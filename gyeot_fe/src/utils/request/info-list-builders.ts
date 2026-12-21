@@ -1,6 +1,6 @@
 import { getInformationSummary } from "@/utils/request/get-safety-card-info";
 
-import type { InformationItem } from "@/interfaces/request/information-interface";
+import type { InformationItem } from "@/types/request/information-type";
 
 const iconDate = "/icons/iconDate.svg";
 const iconLocation = "/icons/iconLocation.svg";

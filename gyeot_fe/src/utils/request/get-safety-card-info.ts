@@ -18,12 +18,12 @@ import {
   formatFullKoreanDate,
 } from "@/utils/shared/date-format";
 
+import type { RequestId } from "@/types/request/id-type";
+import type { InformationResponseDTO } from "@/types/request/information-data";
 import type {
   InformationItem,
   InformationSelectionOptions,
-} from "@/interfaces/request/information-interface";
-import type { RequestId } from "@/types/request/id-type";
-import type { InformationResponseDTO } from "@/types/request/information-data";
+} from "@/types/request/information-type";
 
 /**
  * @function getSafetyCardInfoTitle

@@ -2,12 +2,28 @@ import { DATE_TIME_OPTION_CONFIGS } from "@/constants/request/date-time";
 import { getValidatedNumericValue } from "@/utils/request/validate-input";
 import { cn } from "@/utils/shared/cn";
 
-import type { DateTimeOptionProps } from "@/interfaces/request/date-time-option-interface";
 import type { ChangeEvent } from "react";
 
 /**
- * sections: [{ type: "date" | "time" | "dueDate", title: "날짜" }, ...]
- * 배열 순서대로 입력 그룹을 렌더링하고, 모든 그룹은 하나의 value 객체를 공유
+ * @interface DateTimeOptionProps
+ * @description 날짜와 시간 입력 그룹 컴포넌트의 속성.
+ * @property sections - 날짜와 시간 입력 그룹 목록.
+ * @property sections.type - 표시 유형.
+ * @property sections.title - 표시할 제목.
+ * @property value - 현재 입력값 또는 선택값.
+ * @property onChange - 입력값 변경 함수.
+ */
+interface DateTimeOptionProps {
+  sections?: { type: "date" | "time" | "dueDate"; title?: string }[];
+  value?: Record<string, string>;
+  onChange?: (value: Record<string, string>) => void;
+}
+
+/**
+ * @function DateTimeOption
+ * @description DateTimeOption 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
  */
 function DateTimeOption({
   sections = [],

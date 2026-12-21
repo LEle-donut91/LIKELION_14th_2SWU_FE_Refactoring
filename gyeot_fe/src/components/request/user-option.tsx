@@ -1,7 +1,27 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { UserOptionProps } from "@/interfaces/request/user-option-interface";
+/**
+ * @interface UserOptionProps
+ * @description 요청 대상자 선택 컴포넌트의 속성.
+ * @property data - 표시할 항목 목록.
+ * @property data.id - 고유 식별자.
+ * @property data.userName - 사용자 이름.
+ * @property data.isGuardian - 보호자 여부.
+ * @property selectedValue - 선택한 항목의 식별자.
+ * @property onSelect - 항목 선택 함수.
+ */
+interface UserOptionProps {
+  data?: { id: string; userName: string; isGuardian?: boolean }[];
+  selectedValue?: string;
+  onSelect: (value: string) => void;
+}
 
+/**
+ * @function UserOption
+ * @description UserOption 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function UserOption({
   data = [], // 요청 대상 목록 [{ id, userName, isGuardian }, ...]
   selectedValue, // 현재 전체 그룹에서 선택된 라디오 버튼의 ID

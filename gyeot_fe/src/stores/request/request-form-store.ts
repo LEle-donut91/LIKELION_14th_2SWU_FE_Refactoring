@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 import { INITIAL_FORM } from "@/constants/request/initial-form";
 
-import type { RequestFormStore } from "@/interfaces/request/request-form-store-interface";
+import type { RequestFormStore } from "@/types/request/request-form-store-type";
 
 /**
  * @function useRequestFormStore

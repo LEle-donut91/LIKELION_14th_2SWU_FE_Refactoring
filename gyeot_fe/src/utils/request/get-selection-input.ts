@@ -1,9 +1,9 @@
+import type { DateTimeInput } from "@/types/request/date-time-type";
+import type { RequestId } from "@/types/request/id-type";
 import type {
   RequestUser,
   RequestSituation,
-} from "@/interfaces/request/selection-interface";
-import type { DateTimeInput } from "@/types/request/date-time-type";
-import type { RequestId } from "@/types/request/id-type";
+} from "@/types/request/selection-type";
 
 /**
  * @function getSelectedUser

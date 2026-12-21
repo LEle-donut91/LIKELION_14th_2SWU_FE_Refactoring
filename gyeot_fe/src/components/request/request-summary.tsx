@@ -1,7 +1,41 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { RequestSummaryProps } from "@/interfaces/request/request-summary-interface";
+import type { ReactNode } from "react";
 
+/**
+ * @interface RequestSummaryProps
+ * @description 요청 요약 컴포넌트의 속성.
+ * @property isAfterInfo - 정보 전달 후 강조 표시 여부.
+ * @property hasBeigeBorder - 베이지색 테두리 표시 여부.
+ * @property title - 표시할 제목.
+ * @property hasTag - 유형 태그 표시 여부.
+ * @property type - 표시 유형.
+ * @property infoList - 요약 정보 목록.
+ * @property infoList.icon - 항목 아이콘 경로.
+ * @property infoList.label - 항목 표시 문구.
+ * @property infoList.value - 현재 입력값 또는 선택값.
+ * @property message - 표시할 메시지.
+ */
+interface RequestSummaryProps {
+  isAfterInfo?: boolean;
+  hasBeigeBorder?: boolean;
+  title: ReactNode;
+  hasTag?: boolean;
+  type?: ReactNode;
+  infoList?: {
+    icon: string;
+    label: string;
+    value: ReactNode;
+  }[];
+  message?: ReactNode;
+}
+
+/**
+ * @function RequestSummary
+ * @description RequestSummary 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function RequestSummary({
   isAfterInfo,
   hasBeigeBorder,

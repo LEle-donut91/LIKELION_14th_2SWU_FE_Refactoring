@@ -1,4 +1,15 @@
-import type { SafetyCardDetailProps } from "@/interfaces/request/safety-card-detail-interface";
+import type { SafetyCardDetailItem } from "@/types/request/safety-card-detail-type";
+
+/**
+ * @interface SafetyCardDetailProps
+ * @description 분류별 안심카드 상세 목록의 속성.
+ * @property title - 정보 분류 제목.
+ * @property cardList - 제목과 주요·보조 정보를 가진 상세 항목 목록.
+ */
+interface SafetyCardDetailProps {
+  title: string;
+  cardList: SafetyCardDetailItem[];
+}
 
 /**
  * @function SafetyCardDetail

@@ -1,7 +1,7 @@
 import type {
   DateTimeField,
   DateTimeSection,
-} from "@/interfaces/request/date-time-interface";
+} from "@/types/request/date-time-type";
 
 // 시트에 주입할 DateTimeOption 입력 그룹 설정 (날짜/시간)
 /**

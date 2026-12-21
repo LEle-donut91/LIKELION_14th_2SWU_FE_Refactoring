@@ -1,7 +1,38 @@
 import { cn } from "@/utils/shared/cn";
 
-import type { InputSectionProps } from "@/interfaces/shared/input-section-interface";
+import type { ChangeEventHandler, FocusEventHandler } from "react";
 
+/**
+ * @interface InputSectionProps
+ * @description 공통 입력 영역 컴포넌트의 속성.
+ * @property title - 표시할 제목.
+ * @property isRequired - 필수 입력 표시 여부.
+ * @property size - 입력 영역 크기.
+ * @property value - 현재 입력값 또는 선택값.
+ * @property onChange - 입력값 변경 함수.
+ * @property onFocus - 포커스 처리 함수.
+ * @property readOnly - 읽기 전용 여부.
+ * @property placeholder - 빈 입력 영역에 표시할 문구.
+ * @property maxLength - 최대 입력 문자 수.
+ */
+interface InputSectionProps {
+  title: string;
+  isRequired?: boolean;
+  size?: "large" | "small";
+  value?: string;
+  onChange?: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  onFocus?: FocusEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  readOnly?: boolean;
+  placeholder?: string;
+  maxLength?: number;
+}
+
+/**
+ * @function InputSection
+ * @description InputSection 컴포넌트를 렌더링한다.
+ * @param props - 컴포넌트에 전달할 속성.
+ * @returns React.JSX.Element - 렌더링한 컴포넌트.
+ */
 function InputSection({
   title,
   isRequired,

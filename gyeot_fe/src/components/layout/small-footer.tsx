@@ -39,7 +39,7 @@ function SmallFooter({
         type="button"
         onClick={leftOnClick}
         className={cn(
-          `m-0 w-full flex-1 cursor-pointer appearance-none rounded-2xl border-0 p-4 [box-shadow:0px_0px_4px_var(--color-box-shadow)] [background:none] ${leftType === "primary" ? "text-base-000 bg-olive-500" : leftType === "secondary" ? "border-opacity-100 border bg-olive-200 text-olive-900" : "bg-base-000 border border-olive-200 text-olive-900"}`,
+          `m-0 w-full flex-1 cursor-pointer appearance-none rounded-2xl border-0 p-4 [box-shadow:0px_0px_4px_var(--color-box-shadow)] ${leftType === "primary" ? "text-base-000 bg-olive-500" : leftType === "secondary" ? "border-opacity-100 border bg-olive-200 text-olive-900" : "bg-base-000 border border-olive-200 text-olive-900"}`,
         )}
       >
         <span className="text-body-strong">{leftTitle}</span>
@@ -48,7 +48,7 @@ function SmallFooter({
         type="button"
         onClick={rightOnClick}
         className={cn(
-          `m-0 w-full flex-1 cursor-pointer appearance-none rounded-2xl border-0 p-4 [box-shadow:0px_0px_4px_var(--color-box-shadow)] [background:none] ${rightType === "primary" ? "text-base-000 bg-olive-500" : rightType === "secondary" ? "border-opacity-100 border bg-olive-200 text-olive-900" : "bg-base-000 border border-olive-200 text-olive-900"}`,
+          `m-0 w-full flex-1 cursor-pointer appearance-none rounded-2xl border-0 p-4 [box-shadow:0px_0px_4px_var(--color-box-shadow)] ${rightType === "primary" ? "text-base-000 bg-olive-500" : rightType === "secondary" ? "border-opacity-100 border bg-olive-200 text-olive-900" : "bg-base-000 border border-olive-200 text-olive-900"}`,
         )}
       >
         <span className="text-body-strong">{rightTitle}</span>

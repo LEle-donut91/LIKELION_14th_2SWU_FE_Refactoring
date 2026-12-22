@@ -11,15 +11,49 @@ import {
   postResponseApi,
   postStartApi,
 } from "@/api/request/action-api";
+import { REQUEST_QUERY_KEYS } from "@/constants/request/request-query-key";
 import { HOME_ROUTES } from "@/constants/route";
-import { getServerErrorMessage } from "@/utils/api-error";
-import { invalidateRequestQueries } from "@/utils/request/invalidate-request-queries";
+import { getErrorMessage } from "@/utils/api-error";
 
 import type {
   RequestActionResponseDTO,
   RequestResponseRequestDTO,
 } from "@/types/request/action-data";
 import type { RequestId } from "@/types/request/id-type";
+import type { QueryClient } from "@tanstack/react-query";
+
+/**
+ * @function invalidateRequestQueries
+ * @description 요청 상세와 해당 요청의 공개 정보 선택지를 갱신한다.
+ * @param queryClient - 캐시를 관리하는 QueryClient.
+ * @param requestId - 변경이 반영된 요청 식별자.
+ * @returns Promise<void[]> - 관련 조회의 갱신 완료 결과.
+ */
+function invalidateRequestQueries(
+  queryClient: QueryClient,
+  requestId: RequestId,
+): Promise<void[]> {
+  return Promise.all([
+    queryClient.invalidateQueries({
+      queryKey: REQUEST_QUERY_KEYS.detail(requestId),
+      refetchType: "all",
+    }),
+    queryClient.invalidateQueries({
+      predicate: ({ queryKey }) => {
+        const params = queryKey[1];
+        return (
+          queryKey[0] === "requestInformationOptions" &&
+          params != null &&
+          typeof params === "object" &&
+          "requestId" in params &&
+          params.requestId != null &&
+          String(params.requestId) === String(requestId)
+        );
+      },
+      refetchType: "all",
+    }),
+  ]);
+}
 
 /**
  * @function useRequestDetailMutations
@@ -36,7 +70,7 @@ export function useRequestDetailMutations(requestId: RequestId) {
     await invalidateRequestQueries(queryClient, requestId);
   };
   const onError = (error: unknown) => {
-    const message = getServerErrorMessage(error);
+    const message = getErrorMessage(error, "");
     if (message) toast(message);
   };
   const onSettled = () => {

@@ -9,31 +9,36 @@ import { parseTimeToSeconds } from "@/utils/request/get-timer";
  * @property isDeadline - dueDate가 절대 기한 ISO 문자열인지 여부. 카운트다운에서만 사용한다.
  * @property title - 표시할 기한 제목.
  * @property dueDate - HH:MM:SS 시간, 절대 기한 ISO 문자열 또는 일반 표시 문구.
+ * @property isLoading - 조회 중 기한 영역을 숨길지 여부.
  */
 interface DueDateStateProps {
   isResponse?: boolean;
   isDeadline?: boolean;
   title: string;
   dueDate: string;
+  isLoading?: boolean;
 }
 
 /**
  * @function DueDateState
- * @description 응답기한은 카운트다운으로, 접근 기한은 전달받은 문구로 표시한다.
+ * @description 조회 중에는 렌더링하지 않고, 조회 후에는 응답 카운트다운 또는 접근 기한을 표시한다.
  * @param props - 기한 종류, 카운트다운 방식, 제목과 기한 값.
- * @returns React.JSX.Element - 기한 안내 영역.
+ * @returns React.JSX.Element | null - 기한 안내 영역. 조회 중에는 null.
  */
 function DueDateState({
   isResponse = false,
   isDeadline = false,
   title,
   dueDate,
+  isLoading = false,
 }: DueDateStateProps) {
   const { hour, minute, second } = useTimer(
     isDeadline ? 0 : parseTimeToSeconds(dueDate),
-    isResponse,
+    isResponse && !isLoading,
     isDeadline ? dueDate : null,
   );
+
+  if (isLoading) return null;
 
   return (
     <div

@@ -1,0 +1,20 @@
+name: main 대상 PR의 소스 브랜치 검사
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: main 대상 PR의 source 브랜치 검사 (develop만 허용)
+        run: |
+          # PR 소스 브랜치가 develop인 경우 성공
+          if [[ "$GITHUB_HEAD_REF" == "develop" ]]; then
+            echo "✅ develop → main PR 확인 완료 (현재 브랜치: $GITHUB_HEAD_REF)"
+            exit 0
+          else
+            echo "❌ main 브랜치로의 PR은 develop → main만 허용됨 (현재 브랜치: $GITHUB_HEAD_REF)"
+            exit 1
+          fi

@@ -10,13 +10,13 @@
 
 ```text
 public/
-├─ fonts/               # woff2 폰트
+├─ fonts/               # ttf 폰트
 ├─ icons/               # svg 아이콘
 └─ images/              # png 등 이미지
 src/
-├─ routes/              # 라우트 정의
-│  ├─ __root.tsx
-│  ├─ index.tsx
+├─ routes/              # TanStack Router 라우트: index.tsx, detail.$id.tsx 등
+│  ├─ __root.tsx        # 모든 페이지를 감싸는 최상위 라우트
+│  ├─ index.tsx         # / 주소 접속 시 보여줄 페이지를 지정하는 라우트
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
@@ -28,95 +28,75 @@ src/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ components/
-│  ├─ shared/
+├─ components/          # UI 컴포넌트
+│  ├─ layout/           # 여러 도메인에서 사용하는 공통 컴포넌트
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ network/             # 서버 통신 관련
-│  ├─ api/              # axios 설정 + 도메인별 API 호출 함수
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ queries/          # useQuery 훅
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ mocks/            # MSW 핸들러
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ mutations/        # useMutation 훅
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  ├─ services/         # 서버 데이터 변환 로직
-│  │  ├─ shared/
-│  │  ├─ home/
-│  │  ├─ request/
-│  │  ├─ relation/
-│  │  ├─ card/
-│  │  └─ situation/
-│  └─ types/            # 서버와 주고받는 타입 (요청/응답)
-│     ├─ shared/
-│     ├─ home/
-│     ├─ request/
-│     ├─ relation/
-│     ├─ card/
-│     └─ situation/
-├─ hooks/               # 커스텀 훅
-│  ├─ shared/           
+├─ api/                 # axios 설정 및 API 호출 함수
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ stores/              # Zustand 스토어
-│  ├─ shared/           
+├─ queries/             # useQuery 훅
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ constants/           # 상수
-│  ├─ shared/           
+├─ mocks/               # JSON 형식의 mock 데이터
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ utils/               # 유틸 함수
-│  ├─ shared/           
+├─ mutations/           # useMutation 훅
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
-├─ types/               # 서버 통신 외 타입 + 폼 Zod 스키마 등
-│  ├─ shared/
+├─ services/            # 요청·응답 DTO와 Model 간 변환 로직
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ hooks/               # 커스텀 훅      
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ stores/              # Zustand 스토어       
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ constants/           # 상수   
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ utils/               # 유틸 함수        
+│  ├─ home/
+│  ├─ request/
+│  ├─ relation/
+│  ├─ card/
+│  └─ situation/
+├─ types/               # 타입 선언
 │  ├─ home/
 │  ├─ request/
 │  ├─ relation/
 │  ├─ card/
 │  └─ situation/
 ├─ test/                # 테스트 설정
-├─ App.tsx
-├─ main.tsx
-├─ router.tsx           # createRouter
+├─ main.tsx             # React 진입점, createRouter 및 Provider 설정
 ├─ index.css            # Tailwind + 전역 토큰(@theme)
 └─ routeTree.gen.ts     # 자동 생성 (직접 수정 금지)
 ```
@@ -127,7 +107,7 @@ src/
 
 | 구분 | 기술 | 용도 |
 | --- | --- | --- |
-| 언어 | TypeScript (strict) | 정적 타입 |
+| 언어 | TypeScript | 정적 타입 |
 | 프레임워크 | React | UI 라이브러리 |
 | 빌드 도구 | Vite | 개발 서버, 번들링 |
 | 패키지 매니저 | pnpm | 의존성 관리 |
@@ -138,10 +118,10 @@ src/
 | 구분 | 기술 | 용도 |
 | --- | --- | --- |
 | 라우팅 | TanStack Router | 파일명 기반 라우팅 (도메인별 `routes/` 구성, 동적 경로는 `$id`·`$token` 사용) |
-| 서버 상태 | TanStack Query | API 조회·캐싱·뮤테이션 |
-| 클라이언트 상태 | Zustand | 폼 입력, 토스트 등 UI 상태 |
+| 서버 상태 | TanStack Query | API 조회·캐싱·mutation |
+| 클라이언트 상태 | Zustand | 요청 폼 입력값 등 |
 | HTTP 클라이언트 | axios | API 호출, 토큰 재발급 인터셉터 |
-| 검증 | Zod | 폼 검증, API 응답 타입 추론 |
+| 검증 | Zod (미확정) | 폼 검증, API 응답 타입 추론 |
 | 날짜 | date-fns | 날짜 계산·포맷 (ko locale) |
 
 ### 스타일 · UI
@@ -150,14 +130,18 @@ src/
 | --- | --- | --- |
 | 스타일링 | Tailwind CSS v4 | 유틸리티 클래스, 전역 토큰(`@theme`) |
 | 클래스 유틸 | clsx, tailwind-merge | 조건부 클래스(`cn`) |
-| 접근성 UI | Radix UI (Dialog) | 모달 |
+| 모달 | react-modal | 모달 |
 | 바텀시트 | react-modal-sheet | 바텀시트 |
+| 애니메이션 | Motion | 바텀시트 애니메이션 의존성 |
+| 토스트 | Sonner | 토스트 알림 |
+| 스켈레톤 로딩 | react-loading-skeleton | GET 요청의 로딩 UI |
+| 로딩 스피너 | react-spinner | POST·DELETE·PATCH 요청의 로딩 UI |
 
-### 품질 · 테스트
+### 품질 · 개발 도구
 
 | 구분 | 기술 | 용도 |
 | --- | --- | --- |
-| 린트 | ESLint | 코드 규칙, 파일명 규칙 검사 |
+| 린트 | ESLint | TypeScript·React Hooks·import 순서 및 도메인 간 참조 규칙 검사 |
 | 포맷 | Prettier | 코드 포맷, Tailwind 클래스 정렬 |
-| 테스트 | Vitest, Testing Library | 유틸·검증 로직 단위 테스트 |
-| API 모킹 | MSW | 테스트·개발용 API 목 서버 |
+| 테스트 | Vitest, Testing Library (미확정) | 유틸·검증 로직 단위 테스트 |
+| API 모킹 | MSW (미확정) | 테스트·개발용 API 목 서버 |

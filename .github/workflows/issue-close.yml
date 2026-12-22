@@ -1,0 +1,41 @@
+name: PR 병합 시 이슈 자동 닫기
+
+on:
+  pull_request:
+    types:
+      - closed
+
+jobs:
+  close_issue:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: PR 본문에 지정된 이슈 자동 닫기 (close 명령어 사용)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prBody = context.payload.pull_request.body || '';
+
+            // 정규 표현식을 사용하여 PR 본문에서 "close #이슈번호" 패턴을 찾기
+            const issuePattern = /close\s+#(\d+)/gi;
+            const matches = [...prBody.matchAll(issuePattern)];
+
+            if (matches.length === 0) {
+              console.log('No linked issues found.');
+              return;
+            }
+
+            // 이슈가 여러개일 수 있으니 matches 에 for 방식으로 돌면서 이슈를 닫는 작업을 수행
+            for (const match of matches) {
+              const issueNumber = match[1];
+              console.log(`Closing issue #${issueNumber}`);
+
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: Number(issueNumber),
+                state: 'closed',
+              });
+            }

@@ -1,0 +1,17 @@
+# 공용 파일 - 아래 어떤 패턴에도 안 걸리는 나머지 전부 (모든 팀원을 담당자로 지정)
+* @LEle-donut91
+
+# card 전체 (하위 디렉터리 포함)
+**/card/ @LEle-donut91
+
+# situation 전체 (하위 디렉터리 포함)
+**/situation/ @LEle-donut91
+
+# home 전체 (하위 디렉터리 포함)
+**/home/ @LEle-donut91
+
+# relation 전체 (하위 디렉터리 포함)
+**/relation/ @LEle-donut91
+
+# request 전체 (하위 디렉터리 포함)
+**/request/ @LEle-donut91

@@ -1,4 +1,4 @@
-name: React CI
+name: 프론트엔드 코드 검사 및 빌드 (React CI)
 
 on:
   pull_request:

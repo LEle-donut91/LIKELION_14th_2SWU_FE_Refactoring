@@ -1,0 +1,34 @@
+name: PR 제목 분석 후 PR 자동 라벨링
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  labeling:
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR 제목에 따라 라벨 자동 추가
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const labels = [];
+
+            if (title.includes('[BUG]')) labels.push('bug');
+            if (title.includes('[FEATURE]')) labels.push('feat');
+            if (title.includes('[MAINTENANCE]')) labels.push('maintenance');
+            if (title.includes('[RELEASE]')) labels.push('release');
+
+            if (labels.length > 0) {
+              const issueNumber = context.payload.pull_request.number;
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                labels: labels
+              });
+            }
